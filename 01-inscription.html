@@ -77,13 +77,13 @@
         <div class="col-4">
           <div class="tab-type selected" onclick="selectProfile(this, 'medecin')">
             <div class="icon">🩺</div>
-            <div class="fw-semibold" style="font-size:0.8rem;">Médecin</div>
+            <div class="fw-semibold" style="font-size:0.8rem;">Médecin(e)</div>
           </div>
         </div>
         <div class="col-4">
           <div class="tab-type" onclick="selectProfile(this, 'pharmacien')">
             <div class="icon">💊</div>
-            <div class="fw-semibold" style="font-size:0.8rem;">Pharmacien</div>
+            <div class="fw-semibold" style="font-size:0.8rem;">Pharmacien(ne)</div>
           </div>
         </div>
         <div class="col-4">
@@ -94,7 +94,7 @@
         </div>
       </div>
 
-      <h2 class="fw-bold mb-1" style="color:#1a5276;" id="pageTitle">Créer votre compte médecin</h2>
+      <h2 class="fw-bold mb-1" style="color:#1a5276;" id="pageTitle">Créer votre compte médecin(e)</h2>
       <p class="text-muted mb-4">Inscription gratuite · Plan Gratuit ou Solo disponible</p>
 
       <div class="section-title"><i class="fa fa-user me-1"></i>Informations personnelles</div>
@@ -204,7 +204,7 @@
   <script>
     const profiles = {
       medecin: {
-        title: 'Créer votre compte médecin',
+        title: 'Créer votre compte médecin(e)',
         specialiteLabel: 'Spécialité médicale',
         specialites: ['Médecine générale','Cardiologie','Pédiatrie','Gynécologie','Chirurgie générale','Radiologie','Autre'],
         ordreLabel: "Numéro d'ordre médical",
@@ -212,7 +212,7 @@
         ordreHint: 'CNOM (France), ONMCI (Côte d\'Ivoire), ONMS (Sénégal), ou équivalent selon votre pays.'
       },
       pharmacien: {
-        title: 'Créer votre compte pharmacien',
+        title: 'Créer votre compte pharmacien(ne)',
         specialiteLabel: 'Spécialité pharmaceutique',
         specialites: ['Pharmacie d\'officine','Pharmacie hospitalière','Pharmacie industrielle','Biologie médicale','Autre'],
         ordreLabel: "Numéro d'ordre pharmaceutique",
