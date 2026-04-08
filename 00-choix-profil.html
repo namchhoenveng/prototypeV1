@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Créer un compte</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .hero { background: linear-gradient(135deg, #1a5276, #2980b9); color: white; padding: 3rem 0 2rem; text-align: center; }
+    .choice-card { border: 2px solid #e9ecef; border-radius: 20px; padding: 32px 28px; cursor: pointer; transition: all 0.25s; background: white; text-decoration: none; color: inherit; display: block; height: 100%; }
+    .choice-card:hover { transform: translateY(-5px); color: inherit; }
+    .choice-card.individuel:hover { border-color: #2980b9; box-shadow: 0 12px 32px rgba(41,128,185,0.18); }
+    .choice-card.cabinet:hover  { border-color: #8e44ad; box-shadow: 0 12px 32px rgba(142,68,173,0.18); }
+    .choice-card.institution:hover { border-color: #117a65; box-shadow: 0 12px 32px rgba(17,122,101,0.18); }
+    .choice-icon { width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 18px; }
+    .choice-icon.individuel  { background: #eaf4fb; color: #2980b9; }
+    .choice-icon.cabinet     { background: #f5eef8; color: #8e44ad; }
+    .choice-icon.institution { background: #eafaf1; color: #117a65; }
+    .feature-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #555; margin-bottom: 5px; }
+    .plan-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; }
+    .plan-tag.individuel  { background: #eaf4fb; color: #2980b9; }
+    .plan-tag.cabinet     { background: #f5eef8; color: #8e44ad; }
+    .plan-tag.institution { background: #eafaf1; color: #117a65; }
+    .btn-choice { border: none; color: white; padding: 12px 24px; border-radius: 10px; font-weight: 600; width: 100%; margin-top: 20px; font-size: 0.95rem; }
+    .btn-individuel  { background: #2980b9; }
+    .btn-individuel:hover  { background: #1a5276; }
+    .btn-cabinet     { background: #8e44ad; }
+    .btn-cabinet:hover     { background: #7d3c98; }
+    .btn-institution { background: #117a65; }
+    .btn-institution:hover { background: #0e6655; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Écran d'entrée &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="index.html"><span>N</span>azounki</a>
+      <span class="text-white-50 small">Déjà inscrit ? <a href="#" class="text-white fw-semibold">Se connecter</a></span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1 class="fw-bold mb-2">Créer un compte Nazounki</h1>
+    <p class="opacity-75 mb-0">Choisissez votre profil pour commencer</p>
+  </div>
+
+  <div class="container py-5" style="max-width: 1000px; flex: 1;">
+    <div class="row g-4 justify-content-center">
+
+      <!-- Individuel -->
+      <div class="col-md-4">
+        <a href="01-inscription.html" class="choice-card individuel">
+          <div class="choice-icon individuel"><i class="fa fa-user"></i></div>
+          <div class="text-center">
+            <span class="plan-tag individuel">Plans : Gratuit · Solo</span>
+          </div>
+          <h4 class="fw-bold text-center mb-1">Individuel</h4>
+          <p class="text-muted text-center small mb-4">Médecin, pharmacien ou infirmier exerçant seul</p>
+          <div class="feature-item"><i class="fa fa-check text-primary"></i>Dossier médical complet</div>
+          <div class="feature-item"><i class="fa fa-check text-primary"></i>Prise de rendez-vous</div>
+          <div class="feature-item"><i class="fa fa-check text-primary"></i>Messagerie sécurisée</div>
+          <div class="feature-item"><i class="fa fa-check text-primary"></i>Réseau de partenaires</div>
+          <div class="feature-item"><i class="fa fa-gift text-primary"></i>15 jours d'essai gratuit</div>
+          <button class="btn-choice btn-individuel">
+            <i class="fa fa-user me-2"></i>M'inscrire
+          </button>
+        </a>
+      </div>
+
+      <!-- Cabinet de groupe -->
+      <div class="col-md-4">
+        <a href="01-inscription-cabinet.html" class="choice-card cabinet">
+          <div class="choice-icon cabinet"><i class="fa fa-users"></i></div>
+          <div class="text-center">
+            <span class="plan-tag cabinet">Plan : Pro</span>
+          </div>
+          <h4 class="fw-bold text-center mb-1">Cabinet de groupe</h4>
+          <p class="text-muted text-center small mb-4">2 à 5 médecins dans un même cabinet</p>
+          <div class="feature-item"><i class="fa fa-check" style="color:#8e44ad;"></i>Tout le plan Solo</div>
+          <div class="feature-item"><i class="fa fa-check" style="color:#8e44ad;"></i>Jusqu'à 5 médecins</div>
+          <div class="feature-item"><i class="fa fa-check" style="color:#8e44ad;"></i>RCP / Concertation</div>
+          <div class="feature-item"><i class="fa fa-check" style="color:#8e44ad;"></i>Formulaires dynamiques</div>
+          <div class="feature-item"><i class="fa fa-gift" style="color:#8e44ad;"></i>15 jours d'essai gratuit</div>
+          <button class="btn-choice btn-cabinet">
+            <i class="fa fa-users me-2"></i>Inscrire mon cabinet
+          </button>
+        </a>
+      </div>
+
+      <!-- Institution -->
+      <div class="col-md-4">
+        <a href="09-inscription-institution.html" class="choice-card institution">
+          <div class="choice-icon institution"><i class="fa fa-hospital"></i></div>
+          <div class="text-center">
+            <span class="plan-tag institution">Plan : Institution</span>
+          </div>
+          <h4 class="fw-bold text-center mb-1">Institution</h4>
+          <p class="text-muted text-center small mb-4">Hôpital, clinique, centre de santé</p>
+          <div class="feature-item"><i class="fa fa-check text-success"></i>Médecins illimités</div>
+          <div class="feature-item"><i class="fa fa-check text-success"></i>Patients & documents illimités</div>
+          <div class="feature-item"><i class="fa fa-check text-success"></i>Gestion des secrétaires</div>
+          <div class="feature-item"><i class="fa fa-check text-success"></i>Tableau de bord institution</div>
+          <div class="feature-item"><i class="fa fa-gift text-success"></i>15 jours d'essai gratuit</div>
+          <button class="btn-choice btn-institution">
+            <i class="fa fa-hospital me-2"></i>Inscrire mon établissement
+          </button>
+        </a>
+      </div>
+
+    </div>
+
+    <p class="text-center text-muted small mt-4">
+      <i class="fa fa-shield-alt me-1 text-success"></i>Données sécurisées ·
+      <i class="fa fa-lock me-1 ms-2"></i>Conformité RGPD ·
+      <i class="fa fa-undo me-1 ms-2"></i>Annulable à tout moment
+    </p>
+
+    <div class="row justify-content-center mt-2">
+      <div class="col-md-6">
+        <a href="#" class="choice-card sur-mesure d-flex align-items-center gap-3 text-decoration-none px-4 py-3"
+           data-bs-toggle="modal" data-bs-target="#devisModal"
+           style="border: 2px dashed #adb5bd; border-radius: 16px; background: #f8f9fa; transition: background 0.2s;">
+          <div style="font-size:1.8rem; color:#6c757d; flex-shrink:0;">
+            <i class="fa fa-sliders-h"></i>
+          </div>
+          <div>
+            <p class="fw-semibold mb-0" style="color:#343a40;">Demandez un plan sur mesure</p>
+            <p class="text-muted small mb-0">Aucun profil ne correspond ? Décrivez votre besoin, nous vous recontactons sous 48h.</p>
+          </div>
+          <i class="fa fa-arrow-right ms-auto text-muted"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal demande de devis -->
+    <div class="modal fade" id="devisModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+          <div class="modal-header border-0 pb-0">
+            <div>
+              <h5 class="modal-title fw-bold">Plan sur mesure</h5>
+              <p class="text-muted small mb-0">Décrivez votre besoin, nous vous recontactons sous 48h.</p>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body pt-3">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Vous représentez <span class="text-danger">*</span></label>
+              <select class="form-select form-select-sm">
+                <option value="">— Sélectionner —</option>
+                <option>Un réseau de cabinets (multi-sites)</option>
+                <option>Un cabinet de plus de 5 médecins</option>
+                <option>Une ONG / organisation de santé</option>
+                <option>Une université / faculté de médecine</option>
+                <option>Une pharmacie / laboratoire</option>
+                <option>Une plateforme de télémédecine</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Prénom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm" placeholder="Jean">
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Nom <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm" placeholder="Dupont">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">E-mail professionnel <span class="text-danger">*</span></label>
+              <input type="email" class="form-control form-control-sm" placeholder="contact@etablissement.fr">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nombre de médecins / utilisateurs estimé</label>
+              <input type="number" class="form-control form-control-sm" placeholder="Ex : 25" min="1">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Votre besoin en quelques mots</label>
+              <textarea class="form-control form-control-sm" rows="3" placeholder="Ex : Réseau de 3 cabinets dans 2 villes, environ 12 médecins au total..."></textarea>
+            </div>
+            <div class="alert alert-light border small py-2 mb-0">
+              <i class="fa fa-clock text-primary me-1"></i>Réponse sous <strong>48h ouvrées</strong> — aucun engagement.
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Annuler</button>
+            <button type="button" class="btn btn-sm text-white fw-semibold px-4" style="background:#1a5276;" data-bs-dismiss="modal">
+              <i class="fa fa-paper-plane me-1"></i>Envoyer ma demande
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

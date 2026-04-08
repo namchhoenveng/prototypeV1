@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Vérification en cours</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .card { border: none; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .status-icon { width: 90px; height: 90px; border-radius: 50%; background: #fff3cd; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+    .step-check { display: flex; align-items: center; padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; }
+    .step-check.done { background: #eafaf1; }
+    .step-check.pending { background: #fef9e7; }
+    .step-check.waiting { background: #f8f9fa; }
+    .progress-steps { display: flex; margin-bottom: 2rem; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: #dee2e6; z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step.done::after { background: #27ae60; }
+    .step-circle { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; position: relative; z-index: 1; }
+    .step.done .step-circle { background: #27ae60; color: white; }
+    .step.active .step-circle { background: #f39c12; color: white; }
+    .step.inactive .step-circle { background: #dee2e6; color: #aaa; }
+    .step-label { font-size: 0.72rem; color: #7f8c8d; margin-top: 4px; }
+    .step.done .step-label { color: #27ae60; }
+    .step.active .step-label { color: #f39c12; font-weight: 600; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 1.5s linear infinite; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Écran 2/8 &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span>N</span>azounki</a>
+    </div>
+  </nav>
+
+  <div class="container py-5" style="max-width:600px;">
+
+    <div class="progress-steps mb-4">
+      <div class="step done">
+        <div class="step-circle"><i class="fa fa-check" style="font-size:0.7rem;"></i></div>
+        <div class="step-label">Inscription</div>
+      </div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-label">Vérification</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">3</div>
+        <div class="step-label">Choix du plan</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">4</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">5</div>
+        <div class="step-label">Accès</div>
+      </div>
+    </div>
+
+    <div class="card p-5 text-center">
+      <div class="status-icon">
+        <i class="fa fa-user-check fa-2x" style="color:#f39c12;"></i>
+      </div>
+      <h2 class="fw-bold mb-2" style="color:#1a5276;">Vérification en cours</h2>
+      <p class="text-muted mb-4">
+        Votre dossier est en cours de vérification. Un e-mail vous sera envoyé à <strong>jean.dupont@exemple.com</strong> dès que votre compte est activé.
+      </p>
+
+      <div class="text-start mb-4">
+        <div class="step-check done">
+          <i class="fa fa-check-circle text-success me-3 fa-lg"></i>
+          <div>
+            <div class="fw-semibold">E-mail confirmé</div>
+            <div class="text-muted small">Adresse e-mail vérifiée</div>
+          </div>
+        </div>
+        <div class="step-check pending">
+          <i class="fa fa-spinner spinner text-warning me-3 fa-lg"></i>
+          <div>
+            <div class="fw-semibold">Numéro d'ordre médical</div>
+            <div class="text-muted small">Contrôle en cours — CNOM-2024-XXXXX</div>
+          </div>
+        </div>
+        <div class="step-check waiting">
+          <i class="fa fa-clock text-muted me-3 fa-lg"></i>
+          <div>
+            <div class="fw-semibold text-muted">Document justificatif</div>
+            <div class="text-muted small">En attente de la vérification précédente</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info text-start">
+        <i class="fa fa-info-circle me-2"></i>
+        <strong>Délai estimé :</strong> La vérification est automatique et prend généralement quelques minutes.
+        Si votre dossier nécessite une revue manuelle, comptez 24 à 48h.
+      </div>
+
+      <hr class="my-4">
+      <p class="text-muted small">
+        Un problème avec votre dossier ?
+        <a href="#">Contacter le support</a>
+      </p>
+    </div>
+
+    <!-- Simulation pour le prototype -->
+    <div class="card mt-3 p-3 border-warning">
+      <p class="text-warning fw-semibold small mb-2"><i class="fa fa-eye me-1"></i>Simulation prototype — choisir un résultat :</p>
+      <div class="d-flex gap-2">
+        <a href="03-plans.html" class="btn btn-success btn-sm flex-fill">
+          <i class="fa fa-check me-1"></i>Vérification réussie → Choix du plan
+        </a>
+        <a href="#" class="btn btn-danger btn-sm flex-fill" onclick="showReject(); return false;">
+          <i class="fa fa-times me-1"></i>Vérification rejetée
+        </a>
+      </div>
+    </div>
+
+    <div id="rejectAlert" class="card mt-3 p-4 border-danger d-none">
+      <div class="text-center">
+        <i class="fa fa-times-circle fa-3x text-danger mb-3"></i>
+        <h5 class="fw-bold text-danger">Vérification échouée</h5>
+        <p class="text-muted">Votre numéro d'ordre médical n'a pas pu être vérifié. Veuillez corriger votre dossier et soumettre à nouveau.</p>
+        <a href="01-inscription.html" class="btn btn-outline-danger">
+          <i class="fa fa-redo me-1"></i>Corriger mon dossier
+        </a>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function showReject() {
+      document.getElementById('rejectAlert').classList.remove('d-none');
+    }
+  </script>
+</body>
+</html>

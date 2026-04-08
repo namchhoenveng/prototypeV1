@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki Admin — Gestion des plans</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .sidebar { background: #2c3e50; min-height: 100vh; width: 240px; position: fixed; top: 0; left: 0; z-index: 100; }
+    .sidebar-brand { padding: 20px; font-size: 1.2rem; font-weight: 700; color: white; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar-brand span { color: #e74c3c; }
+    .sidebar-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: rgba(255,255,255,0.4); padding: 16px 20px 6px; letter-spacing: 1px; }
+    .nav-link { color: rgba(255,255,255,0.7) !important; padding: 10px 20px; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; }
+    .nav-link:hover, .nav-link.active { color: white !important; background: rgba(255,255,255,0.08); }
+    .main { margin-left: 240px; padding: 28px; }
+    .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .plan-row { border: 1px solid #e9ecef; border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; background: white; }
+    .plan-row:hover { border-color: #2980b9; }
+    .badge-active { background: #d5f5e3; color: #1e8449; font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; }
+    .badge-draft { background: #fef9e7; color: #b7950b; font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; }
+    .badge-inactive { background: #f2f3f4; color: #808b96; font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; }
+    .stat-card { border-radius: 12px; padding: 20px; color: white; }
+    .feature-tag { font-size: 0.72rem; background: #eaf4fb; color: #2980b9; padding: 3px 8px; border-radius: 6px; margin: 2px; display: inline-block; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 16px; font-size: 0.82rem; position: fixed; top: 0; right: 0; z-index: 200; border-radius: 0 0 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Écran 7/8 &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan</a>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-brand"><span>N</span>azounki <small class="fw-normal opacity-50 fs-6">Admin</small></div>
+    <div class="sidebar-label">Tableau de bord</div>
+    <a href="08-admin-abonnements.html" class="nav-link"><i class="fa fa-chart-bar"></i> Vue d'ensemble</a>
+    <a href="08-admin-abonnements.html" class="nav-link"><i class="fa fa-users"></i> Abonnements</a>
+    <div class="sidebar-label">Configuration</div>
+    <a href="#" class="nav-link active"><i class="fa fa-th-large"></i> Plans</a>
+    <a href="#" class="nav-link"><i class="fa fa-globe"></i> Tarification par pays</a>
+    <a href="#" class="nav-link"><i class="fa fa-puzzle-piece"></i> Fonctionnalités</a>
+    <div class="sidebar-label">Gestion</div>
+    <a href="#" class="nav-link"><i class="fa fa-user-shield"></i> Vérification médecins</a>
+    <a href="#" class="nav-link"><i class="fa fa-history"></i> Journal d'audit</a>
+    <div class="sidebar-label">Compte</div>
+    <a href="01-inscription.html" class="nav-link"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
+  </div>
+
+  <div class="main">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold mb-0" style="color:#2c3e50;">Gestion des plans</h2>
+        <p class="text-muted mb-0 small">Configurez les plans, fonctionnalités et quotas sans intervention technique</p>
+      </div>
+      <button class="btn btn-primary fw-semibold" onclick="showNewPlanModal()">
+        <i class="fa fa-plus me-2"></i>Nouveau plan
+      </button>
+    </div>
+
+    <!-- Stats rapides -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#27ae60,#2ecc71);">
+          <div class="small opacity-75">Plans actifs</div>
+          <div class="fs-3 fw-bold">4</div>
+        </div>
+      </div>
+      <div class="col-sm-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#2980b9,#3498db);">
+          <div class="small opacity-75">Abonnés actifs</div>
+          <div class="fs-3 fw-bold">247</div>
+        </div>
+      </div>
+      <div class="col-sm-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#8e44ad,#9b59b6);">
+          <div class="small opacity-75">MRR</div>
+          <div class="fs-3 fw-bold">8 420 €</div>
+        </div>
+      </div>
+      <div class="col-sm-3">
+        <div class="stat-card" style="background:linear-gradient(135deg,#e67e22,#f39c12);">
+          <div class="small opacity-75">En période d'essai</div>
+          <div class="fs-3 fw-bold">34</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Liste des plans -->
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Plans configurés</h5>
+        <span class="text-muted small">4 plans · modifiable sans déploiement</span>
+      </div>
+
+      <!-- Plan Gratuit -->
+      <div class="plan-row">
+        <div class="row align-items-center">
+          <div class="col-sm-3">
+            <div class="fw-bold">Gratuit</div>
+            <div class="text-muted small">0 € / mois</div>
+          </div>
+          <div class="col-sm-2">
+            <span class="badge-active">Actif</span>
+          </div>
+          <div class="col-sm-3">
+            <div class="small text-muted mb-1">Fonctionnalités</div>
+            <span class="feature-tag">Profil</span>
+            <span class="feature-tag">Auth</span>
+            <span class="feature-tag">+2 à définir</span>
+          </div>
+          <div class="col-sm-2 text-muted small">
+            <i class="fa fa-users me-1"></i>98 abonnés
+          </div>
+          <div class="col-sm-2 text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="showEditModal('Gratuit')"><i class="fa fa-edit"></i></button>
+            <div class="btn-group">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Prévisualiser</a></li>
+                <li><a class="dropdown-item text-danger" href="#">Désactiver</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Solo -->
+      <div class="plan-row">
+        <div class="row align-items-center">
+          <div class="col-sm-3">
+            <div class="fw-bold">Solo</div>
+            <div class="text-muted small">15 € / mois</div>
+          </div>
+          <div class="col-sm-2">
+            <span class="badge-active">Actif</span>
+          </div>
+          <div class="col-sm-3">
+            <div class="small text-muted mb-1">Fonctionnalités</div>
+            <span class="feature-tag">RDV</span>
+            <span class="feature-tag">DME</span>
+            <span class="feature-tag">Messagerie</span>
+            <span class="feature-tag">+4</span>
+          </div>
+          <div class="col-sm-2 text-muted small">
+            <i class="fa fa-users me-1"></i>112 abonnés
+          </div>
+          <div class="col-sm-2 text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="showEditModal('Solo')"><i class="fa fa-edit"></i></button>
+            <div class="btn-group">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Prévisualiser</a></li>
+                <li><a class="dropdown-item text-danger" href="#">Désactiver</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Pro -->
+      <div class="plan-row" style="border-color:#2980b9;">
+        <div class="row align-items-center">
+          <div class="col-sm-3">
+            <div class="fw-bold text-primary">Pro <span class="badge bg-primary ms-1" style="font-size:0.6rem;">Populaire</span></div>
+            <div class="text-muted small">50 € / mois · max 5 médecins</div>
+          </div>
+          <div class="col-sm-2">
+            <span class="badge-active">Actif</span>
+          </div>
+          <div class="col-sm-3">
+            <div class="small text-muted mb-1">Fonctionnalités</div>
+            <span class="feature-tag">RDV</span>
+            <span class="feature-tag">DME</span>
+            <span class="feature-tag">RCP</span>
+            <span class="feature-tag">+6</span>
+          </div>
+          <div class="col-sm-2 text-muted small">
+            <i class="fa fa-users me-1"></i>31 abonnés
+          </div>
+          <div class="col-sm-2 text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="showEditModal('Pro')"><i class="fa fa-edit"></i></button>
+            <div class="btn-group">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Prévisualiser</a></li>
+                <li><a class="dropdown-item text-danger" href="#">Désactiver</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan Institution -->
+      <div class="plan-row">
+        <div class="row align-items-center">
+          <div class="col-sm-3">
+            <div class="fw-bold">Institution</div>
+            <div class="text-muted small">500 € + 10 €/médecin</div>
+          </div>
+          <div class="col-sm-2">
+            <span class="badge-active">Actif</span>
+          </div>
+          <div class="col-sm-3">
+            <div class="small text-muted mb-1">Fonctionnalités</div>
+            <span class="feature-tag">Tout inclus</span>
+            <span class="feature-tag">Secrétaires</span>
+          </div>
+          <div class="col-sm-2 text-muted small">
+            <i class="fa fa-users me-1"></i>6 institutions
+          </div>
+          <div class="col-sm-2 text-end">
+            <button class="btn btn-outline-primary btn-sm me-1" onclick="showEditModal('Institution')"><i class="fa fa-edit"></i></button>
+            <div class="btn-group">
+              <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Prévisualiser</a></li>
+                <li><a class="dropdown-item text-danger" href="#">Désactiver</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal édition plan -->
+  <div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content border-0" style="border-radius:14px;">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="editModalTitle">Modifier le plan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <label class="form-label fw-semibold small">Nom du plan</label>
+              <input type="text" class="form-control" id="planName">
+            </div>
+            <div class="col-sm-3">
+              <label class="form-label fw-semibold small">Prix mensuel (€)</label>
+              <input type="number" class="form-control" id="planPrice">
+            </div>
+            <div class="col-sm-3">
+              <label class="form-label fw-semibold small">Statut</label>
+              <select class="form-select">
+                <option>Actif</option>
+                <option>Brouillon</option>
+                <option>Inactif</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Quotas</label>
+            <div class="row g-2">
+              <div class="col-4">
+                <div class="input-group">
+                  <span class="input-group-text small">Patients max</span>
+                  <input type="number" class="form-control" placeholder="∞">
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="input-group">
+                  <span class="input-group-text small">Médecins max</span>
+                  <input type="number" class="form-control" placeholder="∞">
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="input-group">
+                  <span class="input-group-text small">Docs max</span>
+                  <input type="number" class="form-control" placeholder="∞">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold small">Fonctionnalités incluses</label>
+            <div class="row g-2">
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label small">Prise de rendez-vous</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label small">Dossier médical complet</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox" checked><label class="form-check-label small">Messagerie / chat</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">RCP / Concertation</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">Formulaires dynamiques</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">SNOMED-CT</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">Réseau partenaires</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">Télémédecine</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">Gestion secrétaires</label></div></div>
+              <div class="col-6"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label small">Logistique à l'étranger</label></div></div>
+            </div>
+          </div>
+          <div class="alert alert-warning small py-2">
+            <i class="fa fa-exclamation-triangle me-1"></i>
+            <strong>Attention :</strong> Les modifications s'appliquent aux nouveaux abonnés. L'impact sur les abonnés existants est à définir (point ouvert 17.9 de la spec).
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-outline-primary me-2">Enregistrer en brouillon</button>
+          <button type="button" class="btn btn-primary fw-semibold" data-bs-dismiss="modal">Publier les modifications</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const planData = {
+      'Gratuit': { price: 0 },
+      'Solo': { price: 15 },
+      'Pro': { price: 50 },
+      'Institution': { price: 500 }
+    };
+    function showEditModal(plan) {
+      document.getElementById('editModalTitle').textContent = 'Modifier le plan — ' + plan;
+      document.getElementById('planName').value = plan;
+      document.getElementById('planPrice').value = planData[plan].price;
+      new bootstrap.Modal(document.getElementById('editModal')).show();
+    }
+    function showNewPlanModal() {
+      document.getElementById('editModalTitle').textContent = 'Nouveau plan';
+      document.getElementById('planName').value = '';
+      document.getElementById('planPrice').value = '';
+      new bootstrap.Modal(document.getElementById('editModal')).show();
+    }
+  </script>
+</body>
+</html>

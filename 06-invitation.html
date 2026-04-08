@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Activation par invitation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .card { border: none; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .invite-banner { color: white; border-radius: 14px 14px 0 0; padding: 28px; transition: background 0.3s; }
+    .invite-banner.institution { background: linear-gradient(135deg, #117a65, #1abc9c); }
+    .invite-banner.cabinet     { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+    .form-control, .form-select { border-radius: 8px; }
+    .proto-toggle-bar { background: white; border-radius: 10px; padding: 10px 14px; margin-bottom: 20px; font-size: 0.82rem; box-shadow: 0 1px 6px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .plan-info { border-radius: 10px; padding: 14px 16px; font-size: 0.85rem; transition: background 0.3s; }
+    .plan-info.institution { background: #eafaf1; border: 1px solid #a9dfbf; }
+    .plan-info.cabinet     { background: #f5eef8; border: 1px solid #d2b4de; }
+    .plan-info .plan-icon { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Activation par invitation &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span>N</span>azounki</a>
+    </div>
+  </nav>
+
+  <div class="container py-5" style="max-width:560px;">
+
+    <!-- Toggle prototype -->
+    <div class="proto-toggle-bar">
+      <i class="fa fa-eye text-warning me-1"></i>
+      <span class="text-muted">Prototype — Simuler le contexte d'invitation :</span>
+      <div class="btn-group btn-group-sm ms-auto">
+        <button class="btn btn-outline-secondary active" id="btnCabinet" onclick="setContext('cabinet')">
+          <i class="fa fa-users me-1"></i>Cabinet
+        </button>
+        <button class="btn btn-outline-secondary" id="btnInstitution" onclick="setContext('institution')">
+          <i class="fa fa-hospital me-1"></i>Institution
+        </button>
+      </div>
+    </div>
+
+    <div class="card overflow-hidden">
+
+      <!-- Bannière dynamique -->
+      <div class="invite-banner cabinet" id="inviteBanner">
+        <div class="d-flex align-items-center gap-3">
+          <div style="width:52px;height:52px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+            <i class="fa fa-users fa-lg text-white" id="bannerIcon"></i>
+          </div>
+          <div>
+            <div class="small opacity-75">Invitation de</div>
+            <div class="fw-bold fs-5" id="orgName">Cabinet médical des Lilas</div>
+          </div>
+        </div>
+        <div class="mt-3 opacity-85 small" id="bannerSubtitle">
+          Vous avez été invité à rejoindre la plateforme Nazounki avec un accès <strong>Plan Pro</strong>.
+        </div>
+      </div>
+
+      <div class="p-4">
+
+        <!-- Info plan -->
+        <div class="plan-info cabinet mb-4" id="planInfo">
+          <div class="d-flex align-items-start gap-2">
+            <i class="fa fa-check-circle text-success mt-1 plan-icon"></i>
+            <div id="planInfoText">
+              <strong>Votre accès est déjà configuré.</strong> Vous n'avez pas à choisir de plan ni à payer —
+              votre cabinet prend en charge l'abonnement Pro.
+            </div>
+          </div>
+        </div>
+
+        <!-- Infos pré-remplies (médecin invité) -->
+        <div class="alert alert-light border py-2 small mb-4">
+          <i class="fa fa-envelope text-primary me-1"></i>
+          Invitation envoyée à <strong id="inviteeEmail">dr.martin@cabinet-lilas.fr</strong>
+          <span class="ms-2 badge bg-success" style="font-size:0.65rem;">Lien valide 7 jours</span>
+        </div>
+
+        <h5 class="fw-bold mb-4">Créer votre mot de passe</h5>
+
+        <div class="mb-3">
+          <label class="form-label">E-mail (pré-rempli)</label>
+          <input type="email" class="form-control bg-light" id="emailField" value="dr.martin@cabinet-lilas.fr" readonly>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mot de passe <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" placeholder="Minimum 8 caractères">
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Confirmer le mot de passe <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" placeholder="••••••••">
+        </div>
+
+        <hr>
+
+        <h6 class="fw-semibold mb-3">Compléter votre profil médecin</h6>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-control" value="Thomas">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" value="Martin">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Spécialité médicale <span class="text-danger">*</span></label>
+            <select class="form-select">
+              <option>Médecine générale</option>
+              <option selected>Cardiologie</option>
+              <option>Pédiatrie</option>
+              <option>Gynécologie</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Numéro d'ordre médical <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="CNOM-XXXX-XXXXX">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Téléphone professionnel</label>
+            <input type="tel" class="form-control" placeholder="+33 6 XX XX XX XX">
+          </div>
+        </div>
+
+        <!-- Upload document (institution uniquement) -->
+        <div id="docUploadSection" class="d-none mb-4">
+          <label class="form-label fw-semibold small">Document justificatif <span class="text-danger">*</span></label>
+          <div style="border:2px dashed #bdc3c7;border-radius:8px;padding:16px;text-align:center;cursor:pointer;background:#fafafa;" onclick="document.getElementById('docFile').click()">
+            <i class="fa fa-cloud-upload-alt text-muted mb-1"></i>
+            <div class="small text-muted">Carte d'ordre ou licence médicale · PDF / JPG · Max 5 Mo</div>
+            <input type="file" id="docFile" class="d-none">
+          </div>
+          <div class="form-text">Requis par votre établissement pour activer votre accès complet.</div>
+        </div>
+
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="cgu" checked>
+          <label class="form-check-label small" for="cgu">
+            J'accepte les <a href="#">CGU</a> et la <a href="#">Politique de confidentialité</a>
+          </label>
+        </div>
+
+        <div class="d-grid">
+          <a href="05-dashboard-medecin.html" class="btn btn-lg fw-semibold text-white" id="submitBtn" style="background:#8e44ad;">
+            Activer mon compte et accéder à la plateforme <i class="fa fa-arrow-right ms-2"></i>
+          </a>
+        </div>
+
+        <p class="text-center text-muted small mt-3 mb-0">
+          Votre profil sera vérifié en arrière-plan. Vous accédez immédiatement à la plateforme.
+        </p>
+      </div>
+    </div>
+
+    <!-- Plan inclus -->
+    <div class="card mt-3 p-3" id="planInclusCard">
+      <p class="small fw-semibold mb-2" id="planInclusTitle">
+        <i class="fa fa-star me-1" style="color:#8e44ad;"></i>Plan Pro inclus dans votre cabinet :
+      </p>
+      <ul class="small text-muted mb-0" id="planInclusList">
+        <li>Accès complet à toutes les fonctionnalités</li>
+        <li>Dossier médical · Prise de rendez-vous · Messagerie</li>
+        <li>RCP / Concertation pluridisciplinaire</li>
+        <li>Facturation gérée par le responsable du cabinet</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const contexts = {
+      cabinet: {
+        bannerClass: 'cabinet',
+        bannerIcon: 'fa-users',
+        orgName: 'Cabinet médical des Lilas',
+        bannerSubtitle: 'Vous avez été invité à rejoindre la plateforme Nazounki avec un accès <strong>Plan Pro</strong>.',
+        planInfoClass: 'cabinet',
+        planInfoText: '<strong>Votre accès est déjà configuré.</strong> Vous n\'avez pas à choisir de plan ni à payer — votre cabinet prend en charge l\'abonnement Pro.',
+        email: 'dr.martin@cabinet-lilas.fr',
+        showDoc: false,
+        btnColor: '#8e44ad',
+        planInclusTitle: '<i class="fa fa-star me-1" style="color:#8e44ad;"></i>Plan Pro inclus dans votre cabinet :',
+        planInclusList: [
+          'Accès complet à toutes les fonctionnalités',
+          'Dossier médical · Prise de rendez-vous · Messagerie',
+          'RCP / Concertation pluridisciplinaire',
+          'Facturation gérée par le responsable du cabinet'
+        ]
+      },
+      institution: {
+        bannerClass: 'institution',
+        bannerIcon: 'fa-hospital',
+        orgName: 'Clinique Saint-Michel',
+        bannerSubtitle: 'Vous avez été invité à rejoindre la plateforme Nazounki avec un accès <strong>Plan Institution</strong>.',
+        planInfoClass: 'institution',
+        planInfoText: '<strong>Votre accès est déjà configuré.</strong> Vous n\'avez pas à choisir de plan ni à payer — votre établissement prend en charge l\'abonnement Institution.',
+        email: 'dr.martin@clinique-stmichel.fr',
+        showDoc: true,
+        btnColor: '#117a65',
+        planInclusTitle: '<i class="fa fa-hospital me-1 text-success"></i>Plan Institution inclus dans votre établissement :',
+        planInclusList: [
+          'Accès complet à toutes les fonctionnalités',
+          'Patients illimités · Documents illimités',
+          'Messagerie avec tous vos collègues',
+          'Facturation gérée par votre établissement'
+        ]
+      }
+    };
+
+    function setContext(type) {
+      const c = contexts[type];
+
+      // Banner
+      document.getElementById('inviteBanner').className = 'invite-banner ' + c.bannerClass;
+      document.getElementById('bannerIcon').className = 'fa ' + c.bannerIcon + ' fa-lg text-white';
+      document.getElementById('orgName').textContent = c.orgName;
+      document.getElementById('bannerSubtitle').innerHTML = c.bannerSubtitle;
+
+      // Plan info
+      document.getElementById('planInfo').className = 'plan-info ' + c.planInfoClass + ' mb-4';
+      document.getElementById('planInfoText').innerHTML = c.planInfoText;
+
+      // Email
+      document.getElementById('inviteeEmail').textContent = c.email;
+      document.getElementById('emailField').value = c.email;
+
+      // Doc upload
+      document.getElementById('docUploadSection').className = c.showDoc ? 'mb-4' : 'd-none mb-4';
+
+      // Submit button
+      document.getElementById('submitBtn').style.background = c.btnColor;
+
+      // Plan inclus
+      document.getElementById('planInclusTitle').innerHTML = c.planInclusTitle;
+      const list = document.getElementById('planInclusList');
+      list.innerHTML = c.planInclusList.map(li => `<li>${li}</li>`).join('');
+
+      // Toggle buttons
+      document.getElementById('btnCabinet').classList.toggle('active', type === 'cabinet');
+      document.getElementById('btnInstitution').classList.toggle('active', type === 'institution');
+    }
+
+    // Default = cabinet (most common use case from the new flow)
+    setContext('cabinet');
+  </script>
+</body>
+</html>

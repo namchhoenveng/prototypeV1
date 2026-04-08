@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Guide du prototype</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+
+    .hero { background: linear-gradient(135deg, #1a5276, #2980b9); color: white; padding: 2.5rem 0; }
+
+    /* Legend pills */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .pill-click  { background: #d5f5e3; color: #1e8449; }
+    .pill-switch { background: #fef9e7; color: #b7770d; }
+    .pill-nav    { background: #e8daef; color: #7d3c98; }
+    .pill-dead   { background: #f2f3f4; color: #7f8c8d; }
+
+    /* Screen cards */
+    .screen-card { background: white; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); margin-bottom: 24px; overflow: hidden; }
+    .screen-card .card-head { padding: 14px 20px; color: white; font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 10px; }
+    .screen-card .card-body-inner { padding: 18px 20px; }
+
+    .action-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f2f3f4; }
+    .action-row:last-child { border-bottom: none; }
+    .action-icon { font-size: 1rem; width: 22px; flex-shrink: 0; margin-top: 2px; }
+    .action-label { font-size: 0.88rem; line-height: 1.4; }
+    .action-label strong { display: block; color: #2c3e50; }
+    .action-label span { color: #7f8c8d; font-size: 0.82rem; }
+
+    /* Flow arrows between screens */
+    .flow-arrow { text-align: center; color: #adb5bd; font-size: 0.8rem; margin: -8px 0 8px; }
+
+    /* Tip box */
+    .tip-box { background: #eaf4fb; border-left: 4px solid #2980b9; border-radius: 8px; padding: 12px 16px; font-size: 0.87rem; color: #1a5276; }
+
+    .start-badge { background: #1a5276; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+
+    /* Flow section headers */
+    .flow-header { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #7f8c8d; margin: 32px 0 12px; }
+
+    .col-flux { border-top: 4px solid; border-radius: 12px; background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.07); padding: 0; overflow: hidden; }
+    .flux-title { padding: 12px 16px; color: white; font-weight: 700; font-size: 0.9rem; }
+    .flux-body  { padding: 12px 16px; }
+
+    .screen-ref { display: flex; align-items: center; gap-8px; font-size: 0.85rem; padding: 6px 0; border-bottom: 1px solid #f2f3f4; }
+    .screen-ref:last-child { border-bottom: none; }
+    .num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: white; flex-shrink: 0; margin-right: 8px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <span class="navbar-brand fw-bold fs-5"><span>N</span>azounki <small class="fw-normal fs-6 opacity-75">— Guide du prototype</small></span>
+      <a href="index.html" class="btn btn-outline-light btn-sm">← Plan des écrans</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <h1 class="fw-bold mb-2" style="font-size:1.8rem;">Guide de navigation — Prototype interactif</h1>
+      <p class="mb-3 opacity-75">Ce document explique comment naviguer dans le prototype, ce qui est cliquable et ce qui est décoratif.</p>
+      <!-- Legend -->
+      <div class="d-flex flex-wrap gap-2">
+        <span class="pill pill-click"><i class="fa fa-hand-pointer"></i> Cliquable → navigation</span>
+        <span class="pill pill-switch"><i class="fa fa-toggle-on"></i> Interrupteur / contexte</span>
+        <span class="pill pill-nav"><i class="fa fa-link"></i> Lien de navigation</span>
+        <span class="pill pill-dead"><i class="fa fa-ban"></i> Décoratif — non fonctionnel</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container py-5" style="max-width:860px;">
+
+    <!-- Tips -->
+    <div class="tip-box mb-4">
+      <i class="fa fa-lightbulb me-2"></i>
+      <strong>Avant de commencer :</strong> Ouvrez <code>index.html</code> pour la carte complète des écrans, ou <code>00-choix-profil.html</code> pour démarrer le parcours depuis le début.
+      Les données affichées (noms, emails, montants) sont <strong>fictives</strong> et uniquement illustratives. Aucune donnée n'est enregistrée.
+    </div>
+
+    <!-- ────────────── ENTRY POINT ────────────── -->
+    <div class="flow-header"><i class="fa fa-door-open me-1"></i>Point de départ</div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#1a5276;">
+        <span class="start-badge">START</span>
+        <span>Écran 0 — Choix du profil</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">00-choix-profil.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Carte "Individuel"</strong>
+            <span>Cliquable en entier → mène à l'inscription individuelle (médecin, pharmacien, infirmier)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Carte "Cabinet de groupe"</strong>
+            <span>Cliquable en entier → mène à l'inscription cabinet</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Carte "Institution"</strong>
+            <span>Cliquable en entier → mène à l'inscription institution (hôpital, clinique, ambulance…)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-warning"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Carte "Demandez un plan sur mesure"</strong>
+            <span>Ouvre une fenêtre de demande de devis (formulaire non envoyé dans le prototype)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── FLUX 1 ────────────── -->
+    <div class="flow-header" style="color:#2980b9;"><i class="fa fa-user me-1"></i>Flux 1 — Individuel (médecin, pharmacien, infirmier)</div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#2980b9;">
+        <span>Écran 1 — Inscription individuelle</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">01-inscription.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-keyboard"></i></div>
+          <div class="action-label">
+            <strong>Champs du formulaire</strong>
+            <span>Pré-remplis avec des données fictives — vous pouvez les modifier librement</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Zone d'upload "Justificatif professionnel"</strong>
+            <span>Cliquable — simule l'ouverture d'un sélecteur de fichier (aucun fichier réellement envoyé)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton "Continuer vers les plans"</strong>
+            <span>→ mène aux plans tarifaires (Gratuit / Solo)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-ban"></i></div>
+          <div class="action-label">
+            <strong>Lien "Se connecter", cases à cocher CGU</strong>
+            <span>Décoratif — non fonctionnel dans ce prototype</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><i class="fa fa-arrow-down"></i></div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#2980b9;">
+        <span>Écran 2 — Plans tarifaires (Gratuit · Solo)</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">03-plans.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon text-warning"><i class="fa fa-toggle-on"></i></div>
+          <div class="action-label">
+            <strong>Interrupteur "Mensuel / Annuel"</strong>
+            <span>Bascule les prix affichés entre facturation mensuelle et annuelle (−20%)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Carte "Plan Gratuit"</strong>
+            <span>→ mène directement au dashboard (sans paiement)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Carte "Plan Solo" — bouton "Commencer l'essai gratuit"</strong>
+            <span>→ mène à l'écran de paiement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><i class="fa fa-arrow-down"></i></div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#c0392b;">
+        <span>Écran 3 — Paiement</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">04-paiement.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Onglets de méthode de paiement</strong>
+            <span>4 onglets cliquables : Carte bancaire · SEPA · Mobile Money · PayPal — chaque onglet affiche le formulaire correspondant</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-keyboard"></i></div>
+          <div class="action-label">
+            <strong>Champs de paiement</strong>
+            <span>Pré-remplis (ex : 4242 4242…) — modifiables, aucun paiement réel effectué</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton "Valider et démarrer l'essai"</strong>
+            <span>→ mène au dashboard médecin (compte en cours de vérification)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><i class="fa fa-arrow-down"></i></div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#f39c12;">
+        <span>Écran 4 — Dashboard (vérification en cours)</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">05-dashboard-medecin.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="alert alert-warning py-2 mb-3" style="font-size:0.83rem;">
+          <i class="fa fa-info-circle me-1"></i>
+          Cet écran s'affiche avec un voile de vérification. La plupart des fonctionnalités sont verrouillées jusqu'à la validation du profil (délai max 48h).
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-warning"><i class="fa fa-toggle-on"></i></div>
+          <div class="action-label">
+            <strong>Barre de contexte — boutons Individuel / Cabinet / Institution</strong>
+            <span>Permet de simuler l'affichage selon le type de compte, sans changer de page</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton "Prototype — Simuler la validation du compte"</strong>
+            <span>Retire le voile de vérification et déverrouille le dashboard complet</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#8e44ad;"><i class="fa fa-link"></i></div>
+          <div class="action-label">
+            <strong>Navigation latérale — Tableau de bord, Mon abonnement, Factures, Paramètres, Déconnexion</strong>
+            <span>Actifs même avant validation — les autres rubriques (Patients, Dossiers, Rendez-vous, Messagerie) sont verrouillées</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Zone d'invitation collègues (contexte Cabinet)</strong>
+            <span>Cliquer sur la zone dépliante pour afficher le formulaire d'invitation</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Lien "Voir les invitations" (contexte Cabinet / Institution)</strong>
+            <span>→ mène à l'écran d'activation par invitation (écran 6)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── FLUX 2 ────────────── -->
+    <div class="flow-header" style="color:#8e44ad;"><i class="fa fa-users me-1"></i>Flux 2 — Cabinet de groupe</div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#8e44ad;">
+        <span>Écran 1b — Inscription cabinet</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">01-inscription-cabinet.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-keyboard"></i></div>
+          <div class="action-label">
+            <strong>Champs du formulaire</strong>
+            <span>Pré-remplis (nom du cabinet, médecins…) — modifiables librement</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton de soumission</strong>
+            <span>→ mène au plan Pro cabinet puis à l'écran de paiement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><i class="fa fa-arrow-down"></i></div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#8e44ad;">
+        <span>Écran 5 — Activation par invitation</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">06-invitation.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="alert alert-info py-2 mb-3" style="font-size:0.83rem;">
+          <i class="fa fa-info-circle me-1"></i>
+          Cet écran simule l'e-mail reçu par un collègue invité à rejoindre un cabinet ou une institution.
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-warning"><i class="fa fa-toggle-on"></i></div>
+          <div class="action-label">
+            <strong>Boutons "Cabinet" / "Institution" (barre prototype)</strong>
+            <span>Bascule le contexte d'invitation affiché sur cet écran</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Zone d'upload "Justificatif"</strong>
+            <span>Cliquable — simule le sélecteur de fichier</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton "Activer mon compte"</strong>
+            <span>→ mène au dashboard (écran 5)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── FLUX 3 ────────────── -->
+    <div class="flow-header" style="color:#117a65;"><i class="fa fa-hospital me-1"></i>Flux 3 — Institution</div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#117a65;">
+        <span>Écran 8 — Inscription institution</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">09-inscription-institution.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Tuiles "Type d'établissement"</strong>
+            <span>4 tuiles cliquables : Hôpital/Clinique · Centre de santé · Ambulance · Industrie Pharmacie — la tuile sélectionnée se met en surbrillance</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-keyboard"></i></div>
+          <div class="action-label">
+            <strong>Champs du formulaire</strong>
+            <span>Pré-remplis — modifiables librement</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton de soumission</strong>
+            <span>→ mène à l'invitation des médecins (écran 6, contexte Institution)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ────────────── FLUX 4 ────────────── -->
+    <div class="flow-header" style="color:#6c3483;"><i class="fa fa-shield-alt me-1"></i>Flux 4 — Super Admin</div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#6c3483;">
+        <span>Écran 6 — Gestion des plans</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">07-admin-plans.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton "+ Nouveau plan"</strong>
+            <span>Ouvre une fenêtre de création de plan (formulaire non enregistré)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton crayon (modifier) sur chaque plan</strong>
+            <span>Ouvre la fenêtre d'édition du plan sélectionné</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Menu "···" sur chaque plan</strong>
+            <span>Affiche les options : Prévisualiser · Désactiver</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#8e44ad;"><i class="fa fa-link"></i></div>
+          <div class="action-label">
+            <strong>Navigation latérale — "Vue d'ensemble" / "Abonnements"</strong>
+            <span>→ mène à l'écran 8 (liste des abonnements)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><i class="fa fa-arrow-down"></i></div>
+
+    <div class="screen-card">
+      <div class="card-head" style="background:#6c3483;">
+        <span>Écran 7 — Liste des abonnements</span>
+        <code class="ms-auto opacity-75" style="font-size:0.75rem;">08-admin-abonnements.html</code>
+      </div>
+      <div class="card-body-inner">
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Bouton œil (détail) sur chaque abonnement</strong>
+            <span>Ouvre la fiche détaillée de l'abonné</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#8e44ad;"><i class="fa fa-link"></i></div>
+          <div class="action-label">
+            <strong>Navigation latérale — "Plans"</strong>
+            <span>→ mène à l'écran 7 (gestion des plans)</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-ban"></i></div>
+          <div class="action-label">
+            <strong>Filtres, recherche, pagination</strong>
+            <span>Décoratifs — non fonctionnels dans ce prototype</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rappel général -->
+    <div class="tip-box mt-2">
+      <i class="fa fa-info-circle me-2"></i>
+      <strong>À noter pour tous les écrans :</strong> Le lien <strong>"← Plan du prototype"</strong> en haut à gauche de chaque page ramène toujours à la carte générale (<code>index.html</code>).
+      Le logo <strong>Nazounki</strong> en haut ramène également à cette carte ou à la page de choix de profil selon les écrans.
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

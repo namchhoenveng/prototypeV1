@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Inscription Institution</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .card { border: none; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7f8c8d; margin-bottom: 12px; margin-top: 24px; }
+    .upload-zone { border: 2px dashed #bdc3c7; border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; background: #fafafa; }
+    .upload-zone:hover { border-color: #117a65; background: #eafaf1; }
+    .btn-institution { background: #117a65; border-color: #117a65; }
+    .btn-institution:hover { background: #0e6655; border-color: #0e6655; }
+    .hero-institution { background: linear-gradient(135deg, #117a65, #1abc9c); color: white; border-radius: 14px 14px 0 0; padding: 28px 32px; }
+    .tab-type { border: 2px solid #e9ecef; border-radius: 10px; padding: 12px 8px; cursor: pointer; transition: all 0.2s; text-align: center; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .tab-type .icon { font-size: 1.6rem; margin-bottom: 4px; }
+    .tab-type:hover { border-color: #117a65; }
+    .tab-type.selected { border-color: #117a65; background: #eafaf1; }
+    .progress-steps { display: flex; margin-bottom: 2rem; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: #dee2e6; z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step-circle { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; position: relative; z-index: 1; }
+    .step.active .step-circle { background: #117a65; color: white; }
+    .step.inactive .step-circle { background: #dee2e6; color: #aaa; }
+    .step-label { font-size: 0.72rem; color: #7f8c8d; margin-top: 4px; }
+    .step.active .step-label { color: #117a65; font-weight: 600; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+    .pricing-preview { background: #f8f9fa; border-radius: 10px; padding: 16px; font-size: 0.88rem; }
+    .pricing-preview .calc { font-size: 1.4rem; font-weight: 700; color: #117a65; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Écran 9/9 &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span>N</span>azounki</a>
+      <span class="text-white-50 small">Déjà inscrit ? <a href="#" class="text-white">Se connecter</a></span>
+    </div>
+  </nav>
+
+  <div class="container py-5" style="max-width:720px;">
+
+    <!-- Étapes -->
+    <div class="progress-steps mb-4">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <div class="step-label">Votre institution</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">2</div>
+        <div class="step-label">Administrateur</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">3</div>
+        <div class="step-label">Validation</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">4</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">5</div>
+        <div class="step-label">Accès</div>
+      </div>
+    </div>
+
+    <div class="card overflow-hidden">
+      <div class="hero-institution">
+        <h2 class="fw-bold mb-1"><i class="fa fa-hospital me-2"></i>Inscription Institution</h2>
+        <p class="mb-0 opacity-85">Hôpital/Clinique · Centre de santé · Ambulance · Industrie Pharmacie</p>
+      </div>
+
+      <div class="p-4">
+
+        <!-- Type d'institution -->
+        <div class="section-title" style="margin-top:0;"><i class="fa fa-th-large me-1"></i>Type d'établissement</div>
+        <div class="row g-3 mb-2">
+          <div class="col-6 col-sm-3">
+            <div class="tab-type selected" onclick="selectType(this)">
+              <div class="icon">🏥</div>
+              <div class="fw-semibold small">Hôpital/Clinique</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-3">
+            <div class="tab-type" onclick="selectType(this)">
+              <div class="icon">🏢</div>
+              <div class="fw-semibold small">Centre de santé</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-3">
+            <div class="tab-type" onclick="selectType(this)">
+              <div class="icon">🚑</div>
+              <div class="fw-semibold small">Ambulance</div>
+            </div>
+          </div>
+          <div class="col-6 col-sm-3">
+            <div class="tab-type" onclick="selectType(this)">
+              <div class="icon">💊</div>
+              <div class="fw-semibold small">Industrie Pharmacie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informations de l'établissement -->
+        <div class="section-title"><i class="fa fa-building me-1"></i>Informations de l'établissement</div>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Nom de l'établissement <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Ex : Clinique Saint-Michel" value="Clinique Saint-Michel">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Pays <span class="text-danger">*</span></label>
+            <select class="form-select">
+              <option>France</option>
+              <option>Sénégal</option>
+              <option>Côte d'Ivoire</option>
+              <option>Cameroun</option>
+              <option>Maroc</option>
+              <option>Belgique</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Ville <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Paris" value="Paris">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Adresse <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="12 rue de la Santé">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Numéro FINESS / RPPS (si France)</label>
+            <input type="text" class="form-control" placeholder="Ex : 750123456">
+            <div class="form-text">Ou équivalent selon le pays (RCCM, RC, etc.)</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Téléphone de l'établissement</label>
+            <input type="tel" class="form-control" placeholder="+33 1 XX XX XX XX">
+          </div>
+        </div>
+
+        <!-- Nombre de médecins -->
+        <div class="section-title"><i class="fa fa-users me-1"></i>Composition de l'équipe</div>
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label class="form-label">Nombre de médecins <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" id="nbMedecins" value="12" min="1" oninput="calcPrice()">
+            <div class="form-text">Inclus dans l'abonnement Institution</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Nombre de secrétaires / personnel</label>
+            <input type="number" class="form-control" value="3" min="0">
+            <div class="form-text">Accès inclus dans le plan Institution</div>
+          </div>
+        </div>
+
+        <!-- Calcul de prix -->
+        <div class="pricing-preview mb-2">
+          <div class="row align-items-center">
+            <div class="col-sm-7">
+              <div class="small text-muted mb-1">Estimation de votre abonnement mensuel</div>
+              <div>500 € (base) + <span id="nbMedDisplay">12</span> médecins × 10 € =</div>
+              <div class="calc" id="totalPrice">620 €<span class="fs-6 fw-normal text-muted">/mois</span></div>
+            </div>
+            <div class="col-sm-5 text-muted small">
+              <i class="fa fa-check text-success me-1"></i>Médecins illimités<br>
+              <i class="fa fa-check text-success me-1"></i>Patients illimités<br>
+              <i class="fa fa-check text-success me-1"></i>Documents illimités<br>
+              <i class="fa fa-check text-success me-1"></i>Secrétaires inclus<br>
+              <i class="fa fa-gift text-success me-1"></i>15 jours d'essai gratuit
+            </div>
+          </div>
+        </div>
+
+        <!-- Invitations optionnelles — Institution -->
+        <div class="section-title"><i class="fa fa-envelope-open-text me-1"></i>Pré-inviter des médecins <span class="badge bg-secondary fw-normal ms-1" style="font-size:0.65rem;">Optionnel</span></div>
+        <div class="mb-3">
+          <p class="text-muted small mb-2">
+            Vous pouvez renseigner les e-mails de vos médecins maintenant. Les invitations seront envoyées automatiquement après validation de votre établissement. <strong>Aucune limite</strong> sur le plan Institution.
+          </p>
+          <div id="institutionMembers">
+            <div class="d-flex align-items-center gap-2 mb-2 member-row">
+              <i class="fa fa-user-md text-muted" style="width:16px;flex-shrink:0;"></i>
+              <input type="email" class="form-control form-control-sm" placeholder="dr.martin@etablissement.fr">
+              <select class="form-select form-select-sm" style="max-width:180px;">
+                <option value="">Spécialité</option>
+                <option>Médecine générale</option>
+                <option>Cardiologie</option>
+                <option>Pédiatrie</option>
+                <option>Chirurgie</option>
+                <option>Urgentiste</option>
+                <option>Autre</option>
+              </select>
+              <button type="button" class="btn btn-outline-danger btn-sm px-2" onclick="removeInstitutionRow(this)" title="Supprimer">
+                <i class="fa fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-secondary btn-sm mt-1" onclick="addInstitutionRow()" style="border-style:dashed;">
+            <i class="fa fa-plus me-1"></i>Ajouter un médecin
+          </button>
+        </div>
+        <div class="alert alert-warning small py-2 mb-3">
+          <i class="fa fa-clock text-warning me-1"></i>
+          <strong>Invitations envoyées après validation.</strong> Les e-mails d'invitation seront envoyés automatiquement dès que votre établissement sera vérifié par notre équipe. Les médecins invités recevront un lien pour créer leur accès.
+        </div>
+
+        <!-- Document justificatif institution -->
+        <div class="section-title"><i class="fa fa-file-alt me-1"></i>Documents de l'établissement</div>
+        <div class="upload-zone mb-3" onclick="document.getElementById('docInstitution').click()">
+          <i class="fa fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
+          <p class="mb-1 fw-semibold">Document officiel de l'établissement</p>
+          <p class="text-muted small mb-0">Extrait Kbis, FINESS, agrément sanitaire, ou équivalent · PDF · Max 10 Mo</p>
+          <input type="file" id="docInstitution" class="d-none" accept=".pdf">
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Compte administrateur -->
+        <h5 class="fw-bold mb-1">Compte de l'administrateur</h5>
+        <p class="text-muted small mb-3">
+          Cette personne aura accès au tableau de bord institution et pourra inviter les médecins.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label">Prénom <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Marie" value="Sophie">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Nom <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" placeholder="Dupont" value="Laurent">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Fonction dans l'établissement <span class="text-danger">*</span></label>
+            <select class="form-select">
+              <option>Directeur médical</option>
+              <option>Directeur administratif</option>
+              <option selected>Responsable informatique / SI</option>
+              <option>Médecin chef</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Téléphone direct <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" placeholder="+33 6 XX XX XX XX">
+          </div>
+          <div class="col-12">
+            <label class="form-label">E-mail professionnel <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" placeholder="admin@etablissement.fr" value="s.laurent@clinique-stmichel.fr">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Mot de passe <span class="text-danger">*</span></label>
+            <input type="password" class="form-control" placeholder="••••••••">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label">Confirmer le mot de passe <span class="text-danger">*</span></label>
+            <input type="password" class="form-control" placeholder="••••••••">
+          </div>
+        </div>
+
+        <!-- CGU -->
+        <div class="mt-4">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="cgu" checked>
+            <label class="form-check-label small" for="cgu">
+              J'accepte les <a href="#">Conditions Générales d'Utilisation</a> au nom de mon établissement <span class="text-danger">*</span>
+            </label>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="rgpd" checked>
+            <label class="form-check-label small" for="rgpd">
+              J'accepte le traitement des données conformément au RGPD et à la politique de données de santé
+            </label>
+          </div>
+        </div>
+
+        <div class="alert alert-warning small py-2 mb-3">
+          <i class="fa fa-clock text-warning me-1"></i>
+          <strong>Invitations des médecins après validation.</strong> Une fois votre dossier vérifié (24–48h ouvrées), vous pourrez inviter votre équipe médicale directement depuis votre tableau de bord institution. Aucune limite de médecins sur le plan Institution.
+        </div>
+
+        <div class="alert alert-info small py-2 mb-4">
+          <i class="fa fa-info-circle me-2"></i>
+          <strong>Étapes suivantes :</strong> Après soumission, votre dossier sera examiné par notre équipe (24–48h). Vous recevrez un e-mail de confirmation avec l'accès à votre tableau de bord institution.
+        </div>
+
+        <div class="d-grid">
+          <a href="03-plans-institution.html" class="btn btn-institution btn-lg py-3 fw-semibold text-white">
+            Continuer — Voir mon plan <i class="fa fa-arrow-right ms-2"></i>
+          </a>
+        </div>
+        <p class="text-center text-muted small mt-3 mb-0">
+          Essai gratuit de 15 jours · Aucun prélèvement avant validation · Annulable à tout moment
+        </p>
+      </div>
+    </div>
+
+    <p class="text-center text-muted small mt-3">
+      Vous êtes un médecin individuel ?
+      <a href="01-inscription.html">Inscription médecin <i class="fa fa-arrow-right"></i></a>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function selectType(el) {
+      document.querySelectorAll('.tab-type').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function calcPrice() {
+      const nb = parseInt(document.getElementById('nbMedecins').value) || 0;
+      const total = 500 + nb * 10;
+      document.getElementById('nbMedDisplay').textContent = nb;
+      document.getElementById('totalPrice').innerHTML = total + ' €<span class="fs-6 fw-normal text-muted">/mois</span>';
+    }
+    function addInstitutionRow() {
+      const container = document.getElementById('institutionMembers');
+      const row = document.createElement('div');
+      row.className = 'd-flex align-items-center gap-2 mb-2 member-row';
+      row.innerHTML = `
+        <i class="fa fa-user-md text-muted" style="width:16px;flex-shrink:0;"></i>
+        <input type="email" class="form-control form-control-sm" placeholder="dr.nom@etablissement.fr">
+        <select class="form-select form-select-sm" style="max-width:180px;">
+          <option value="">Spécialité</option>
+          <option>Médecine générale</option>
+          <option>Cardiologie</option>
+          <option>Pédiatrie</option>
+          <option>Chirurgie</option>
+          <option>Urgentiste</option>
+          <option>Autre</option>
+        </select>
+        <button type="button" class="btn btn-outline-danger btn-sm px-2" onclick="removeInstitutionRow(this)" title="Supprimer">
+          <i class="fa fa-times"></i>
+        </button>`;
+      container.appendChild(row);
+    }
+    function removeInstitutionRow(btn) {
+      const rows = document.querySelectorAll('#institutionMembers .member-row');
+      if (rows.length > 1) btn.closest('.member-row').remove();
+    }
+  </script>
+</body>
+</html>

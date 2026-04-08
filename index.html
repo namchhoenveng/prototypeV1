@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Plan du prototype</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand { font-size: 1.4rem; font-weight: 700; }
+    .navbar-brand span { color: #3498db; }
+    .hero { background: linear-gradient(135deg, #1a5276, #2980b9); color: white; padding: 3rem 0; }
+    .flow-card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .flow-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    .flow-card .card-header { border-radius: 12px 12px 0 0 !important; font-weight: 600; }
+    .screen-link { display: flex; align-items: center; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #2c3e50; background: #f8f9fa; margin-bottom: 8px; transition: background 0.2s; }
+    .screen-link:hover { background: #e3f0fb; color: #1a5276; }
+    .screen-link .badge-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-right: 10px; flex-shrink: 0; }
+    .arrow { color: #aaa; font-size: 0.85rem; margin: 4px 0 4px 18px; }
+    .tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; margin-left: auto; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="navbar-brand"><span>N</span>azounki <small class="fw-normal fs-6 opacity-75">— Prototype interactif v1.0</small></span>
+      <a href="00-guide.html" class="btn btn-outline-light btn-sm"><i class="fa fa-book-open me-1"></i>Guide de navigation</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <h1 class="fw-bold mb-2">Plan d'abonnement — Maquettes</h1>
+      <p class="mb-0 opacity-75">Prototype cliquable · 8 écrans · Phase 1</p>
+    </div>
+  </div>
+
+  <div class="container py-5">
+    <!-- Page d'entrée -->
+    <div class="row g-4 mb-2">
+      <div class="col-12">
+        <a href="00-choix-profil.html" class="screen-link" style="background:white; border:2px solid #1a5276; border-radius:10px; padding:14px 18px;">
+          <span class="badge-num text-white" style="background:#1a5276;">0</span>
+          <strong>Page d'entrée — Choix du profil</strong>
+          <span class="tag bg-dark text-white">Point de départ</span>
+        </a>
+        <div class="arrow text-center"><i class="fa fa-arrow-down"></i> Médecin individuel ou Institution</div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Flux médecin individuel -->
+      <div class="col-lg-4">
+        <div class="card flow-card h-100">
+          <div class="card-header text-white py-3" style="background:#2980b9;">
+            <i class="fa fa-user-md me-2"></i>Flux 1 — Médecin individuel
+          </div>
+          <div class="card-body">
+            <a href="01-inscription.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#2980b9;">1</span>
+              Inscription médecin
+              <span class="tag bg-success text-white">Public</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Soumis → plans individuel</div>
+            <a href="03-plans.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#2980b9;">3</span>
+              Plans : Gratuit · Solo
+              <span class="tag bg-primary text-white">Clé</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Plan Solo sélectionné</div>
+            <a href="04-paiement.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#2980b9;">4</span>
+              Paiement
+              <span class="tag bg-danger text-white">Critique</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Accès immédiat — vérification en cours</div>
+            <a href="05-dashboard-medecin.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#2980b9;">5</span>
+              Dashboard — verrouillé pendant vérification
+              <span class="tag bg-warning text-dark">État</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flux cabinet de groupe -->
+      <div class="col-lg-4">
+        <div class="card flow-card h-100">
+          <div class="card-header text-white py-3" style="background:#8e44ad;">
+            <i class="fa fa-users me-2"></i>Flux 2 — Cabinet de groupe
+          </div>
+          <div class="card-body">
+            <a href="01-inscription-cabinet.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#8e44ad;">1b</span>
+              Inscription cabinet
+              <span class="tag bg-success text-white">Public</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Soumis → plan Pro uniquement</div>
+            <a href="03-plans-cabinet.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#8e44ad;">3b</span>
+              Plan Pro (cabinet — 50 €/mois)
+              <span class="tag text-white" style="background:#8e44ad;">Unique</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Paiement</div>
+            <a href="04-paiement.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#8e44ad;">4</span>
+              Paiement
+              <span class="tag bg-danger text-white">Critique</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Médecins invités → activation par lien e-mail</div>
+            <a href="06-invitation.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#8e44ad;">6</span>
+              Activation par invitation — Cabinet
+              <span class="tag bg-secondary text-white">E-mail</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Dashboard verrouillé → vérification</div>
+            <a href="05-dashboard-medecin.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#8e44ad;">5</span>
+              Dashboard — verrouillé pendant vérification
+              <span class="tag bg-warning text-dark">État</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flux institution + Super Admin -->
+      <div class="col-lg-4">
+        <div class="card flow-card mb-4">
+          <div class="card-header text-white py-3" style="background:#117a65;">
+            <i class="fa fa-hospital me-2"></i>Flux 3 — Institution
+          </div>
+          <div class="card-body">
+            <a href="09-inscription-institution.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#117a65;">9</span>
+              Inscription institution / clinique
+              <span class="tag bg-success text-white">Public</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i> Institution validée → invite ses médecins</div>
+            <a href="06-invitation.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#117a65;">6</span>
+              Activation par invitation — Institution
+              <span class="tag bg-secondary text-white">E-mail</span>
+            </a>
+            <p class="text-muted small mt-2 mb-0 px-1">
+              <i class="fa fa-info-circle me-1"></i>Même écran que Cabinet — basculer le toggle "Institution" pour simuler ce contexte.
+            </p>
+          </div>
+        </div>
+
+        <div class="card flow-card">
+          <div class="card-header text-white py-3" style="background:#6c3483;">
+            <i class="fa fa-shield-alt me-2"></i>Flux 4 — Super Admin
+          </div>
+          <div class="card-body">
+            <a href="07-admin-plans.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#6c3483;">7</span>
+              Gestion des plans
+              <span class="tag text-white" style="background:#6c3483;">Admin</span>
+            </a>
+            <div class="arrow"><i class="fa fa-arrow-down"></i></div>
+            <a href="08-admin-abonnements.html" class="screen-link">
+              <span class="badge-num text-white" style="background:#6c3483;">8</span>
+              Liste des abonnements
+              <span class="tag text-white" style="background:#6c3483;">Admin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="alert alert-info mt-4">
+      <i class="fa fa-sticky-note me-2"></i>
+      <strong>Note prototype :</strong> Les données affichées sont fictives. Les champs marqués <span class="badge bg-warning text-dark">À définir</span> correspondent aux points ouverts de la spec fonctionnelle v1.0.
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

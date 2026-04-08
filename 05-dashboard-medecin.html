@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Tableau de bord</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .sidebar { background: #1a5276; min-height: 100vh; padding: 0; width: 240px; position: fixed; top: 0; left: 0; z-index: 100; }
+    .sidebar-brand { padding: 20px 20px 10px; font-size: 1.3rem; font-weight: 700; color: white; }
+    .sidebar-brand span { color: #3498db; }
+    .sidebar-user { padding: 14px 20px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sidebar-user .avatar { width: 40px; height: 40px; border-radius: 50%; background: #2980b9; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+    .nav-link-side { color: rgba(255,255,255,0.4) !important; padding: 10px 20px; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; cursor: not-allowed; text-decoration: none; }
+    .nav-link-side.unlocked { color: rgba(255,255,255,0.7) !important; cursor: pointer; }
+    .nav-link-side.unlocked:hover { color: white !important; background: rgba(255,255,255,0.1); }
+    .nav-link-side .lock-icon { font-size: 0.65rem; margin-left: auto; opacity: 0.5; }
+    .nav-section { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.3); padding: 16px 20px 6px; }
+    .main { margin-left: 240px; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Contenu verrouillé */
+    .content-area { padding: 28px; position: relative; }
+    .locked-overlay { position: fixed; inset: 0; background: rgba(240,244,248,0.7); backdrop-filter: blur(3px); z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; overflow-y: auto; }
+    .locked-overlay .lock-card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 8px 32px rgba(0,0,0,0.12); max-width: 480px; width: 100%; }
+
+    /* Contenu en arrière-plan (flouté) */
+    .bg-content { filter: blur(2px); pointer-events: none; user-select: none; }
+    .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .stat-block { background: white; border-radius: 12px; padding: 20px; }
+    .quota-bar { height: 8px; border-radius: 10px; background: #e9ecef; overflow: hidden; }
+    .quota-fill { height: 100%; border-radius: 10px; }
+
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 16px; font-size: 0.82rem; position: fixed; top: 0; right: 0; z-index: 300; border-radius: 0 0 0 8px; }
+    .proto-toggle { font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar d-flex align-items-center gap-3">
+    <span><i class="fa fa-eye me-1"></i> Écran 5 &nbsp;·&nbsp; <a href="index.html" class="text-decoration-none">← Plan</a></span>
+    <span class="text-muted ms-2" style="font-size:0.75rem;">Contexte :</span>
+    <div class="btn-group btn-group-sm">
+      <button class="btn btn-outline-secondary" id="btnCtxIndividuel" onclick="setContext('individuel')"><i class="fa fa-user-md me-1"></i>Individuel</button>
+      <button class="btn btn-outline-secondary active" id="btnCtxCabinet" onclick="setContext('cabinet')"><i class="fa fa-users me-1"></i>Cabinet</button>
+      <button class="btn btn-outline-secondary" id="btnCtxInstitution" onclick="setContext('institution')"><i class="fa fa-hospital me-1"></i>Institution</button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-brand"><span>N</span>azounki</div>
+    <div class="sidebar-user d-flex align-items-center gap-2">
+      <div class="avatar">JD</div>
+      <div>
+        <div class="text-white fw-semibold small">Dr. Jean Dupont</div>
+        <div style="color:rgba(255,255,255,0.4); font-size:0.72rem;">
+          <i class="fa fa-clock me-1"></i>Vérification en cours
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section">Principal</div>
+    <a href="#" class="nav-link-side unlocked"><i class="fa fa-home"></i>Tableau de bord</a>
+    <a href="#" class="nav-link-side"><i class="fa fa-user-injured"></i>Patients<i class="fa fa-lock lock-icon"></i></a>
+    <a href="#" class="nav-link-side"><i class="fa fa-folder-open"></i>Dossiers médicaux<i class="fa fa-lock lock-icon"></i></a>
+    <a href="#" class="nav-link-side"><i class="fa fa-calendar-alt"></i>Rendez-vous<i class="fa fa-lock lock-icon"></i></a>
+    <a href="#" class="nav-link-side"><i class="fa fa-comments"></i>Messagerie<i class="fa fa-lock lock-icon"></i></a>
+    <div class="nav-section">Abonnement</div>
+    <a href="#" class="nav-link-side unlocked"><i class="fa fa-star"></i>Mon abonnement</a>
+    <a href="#" class="nav-link-side unlocked"><i class="fa fa-file-invoice"></i>Factures</a>
+    <div class="nav-section">Compte</div>
+    <a href="#" class="nav-link-side unlocked"><i class="fa fa-cog"></i>Paramètres</a>
+    <a href="00-choix-profil.html" class="nav-link-side unlocked"><i class="fa fa-sign-out-alt"></i>Déconnexion</a>
+  </div>
+
+  <div class="main">
+
+    <!-- Contenu verrouillé -->
+    <div class="content-area">
+
+      <!-- Overlay de verrouillage -->
+      <div class="locked-overlay" id="lockedOverlay">
+        <div class="lock-card">
+          <div style="width:70px;height:70px;background:#fef9e7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+            <i class="fa fa-shield-alt fa-2x" style="color:#f39c12;"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Vérification en cours</h4>
+          <p class="text-muted mb-4">
+            Votre compte est actif mais les fonctionnalités médicales sont temporairement désactivées
+            le temps de confirmer votre identité de professionnel de santé.
+          </p>
+
+          <div class="text-start mb-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div style="width:36px;height:36px;background:#d5f5e3;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa fa-check text-success"></i>
+              </div>
+              <div>
+                <div class="fw-semibold small">Compte créé</div>
+                <div class="text-muted" style="font-size:0.78rem;">Inscription confirmée</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div style="width:36px;height:36px;background:#d5f5e3;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa fa-check text-success"></i>
+              </div>
+              <div>
+                <div class="fw-semibold small">Plan souscrit</div>
+                <div class="text-muted ctx-individuel d-none" style="font-size:0.78rem;">Plan Solo — essai gratuit actif</div>
+                <div class="text-muted ctx-cabinet" style="font-size:0.78rem;">Plan Pro — essai gratuit actif</div>
+                <div class="text-muted ctx-institution d-none" style="font-size:0.78rem;">Plan Institution — essai gratuit actif</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div style="width:36px;height:36px;background:#fef9e7;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <div style="width:16px;height:16px;border:2px solid #f39c12;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div>
+              </div>
+              <div>
+                <div class="fw-semibold small">Vérification profil médecin</div>
+                <div class="text-muted" style="font-size:0.78rem;">Contrôle numéro d'ordre + document</div>
+                <div style="font-size:0.75rem;color:#f39c12;font-weight:500;margin-top:2px;"><i class="fa fa-clock me-1"></i>Délai max : 48h</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invitations en attente — Cabinet -->
+          <div class="mb-3 p-3 rounded-3 ctx-cabinet" style="background:#fff8e1;border:1px solid #ffe082;">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="fa fa-envelope-open-text" style="color:#f39c12;"></i>
+              <span class="fw-semibold small">Invitations en attente d'envoi</span>
+              <span class="badge ms-auto" style="background:#f39c12;font-size:0.65rem;">2 collègues</span>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-1" style="font-size:0.8rem;">
+              <i class="fa fa-user-md text-muted" style="width:14px;"></i>
+              <span class="text-muted">collegue1@cabinet.fr</span>
+              <span class="badge bg-warning text-dark ms-auto" style="font-size:0.6rem;">En attente</span>
+            </div>
+            <div class="d-flex align-items-center gap-2" style="font-size:0.8rem;">
+              <i class="fa fa-user-md text-muted" style="width:14px;"></i>
+              <span class="text-muted">collegue2@cabinet.fr</span>
+              <span class="badge bg-warning text-dark ms-auto" style="font-size:0.6rem;">En attente</span>
+            </div>
+            <div class="mt-2" style="font-size:0.75rem;color:#7f8c8d;">
+              <i class="fa fa-info-circle me-1"></i>Les invitations seront envoyées automatiquement à la validation de votre compte.
+            </div>
+          </div>
+
+          <!-- Invitations en attente — Institution -->
+          <div class="mb-3 p-3 rounded-3 ctx-institution d-none" style="background:#eafaf1;border:1px solid #a9dfbf;">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="fa fa-users" style="color:#117a65;"></i>
+              <span class="fw-semibold small">Invitations de l'équipe médicale</span>
+            </div>
+            <p class="text-muted mb-0" style="font-size:0.8rem;">
+              <i class="fa fa-info-circle me-1 text-success"></i>
+              Une fois votre établissement validé, vous pourrez inviter vos médecins, secrétaires et personnel soignant depuis le tableau de bord institution. <strong>Aucune limite de médecins</strong> sur le plan Institution.
+            </p>
+          </div>
+
+          <div class="alert alert-light border small py-2 mb-3">
+            <i class="fa fa-envelope me-1 text-primary"></i>
+            Vous recevrez un e-mail de confirmation dès que votre profil est validé.
+          </div>
+
+          <div class="d-flex gap-2 mb-3">
+            <a href="#" class="btn btn-outline-secondary btn-sm flex-fill">
+              <i class="fa fa-headset me-1"></i>Contacter le support
+            </a>
+            <a href="#" class="btn btn-outline-warning btn-sm flex-fill fw-semibold">
+              <i class="fa fa-redo me-1"></i>Renvoyer le document
+            </a>
+          </div>
+
+          <hr class="my-3">
+          <button class="btn btn-sm btn-outline-secondary w-100 text-muted" onclick="simulateUnlock()">
+            <i class="fa fa-eye me-1"></i>Prototype — Simuler la validation du compte
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenu flouté en arrière-plan -->
+      <div class="bg-content">
+        <h2 class="fw-bold mb-4" style="color:#1a5276;">Tableau de bord</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-sm-3"><div class="stat-block text-center"><div class="fs-2 fw-bold text-primary">—</div><div class="small text-muted">Patients</div></div></div>
+          <div class="col-sm-3"><div class="stat-block text-center"><div class="fs-2 fw-bold text-success">—</div><div class="small text-muted">Rendez-vous aujourd'hui</div></div></div>
+          <div class="col-sm-3"><div class="stat-block text-center"><div class="fs-2 fw-bold text-warning">—</div><div class="small text-muted">Messages non lus</div></div></div>
+          <div class="col-sm-3"><div class="stat-block text-center"><div class="fs-2 fw-bold text-danger">—</div><div class="small text-muted">Documents en attente</div></div></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-8"><div class="card p-4" style="height:200px;"><div class="text-muted text-center pt-4">Agenda du jour</div></div></div>
+          <div class="col-md-4"><div class="card p-4" style="height:200px;"><div class="text-muted text-center pt-4">Derniers patients</div></div></div>
+        </div>
+
+        <!-- Carte équipe — visible uniquement après déverrouillage -->
+        <div class="card p-4 d-none" id="teamCard">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h6 class="fw-bold mb-0"><i class="fa fa-users me-2" style="color:#8e44ad;"></i>Mon équipe — Cabinet médical des Lilas</h6>
+            <span class="badge" style="background:#8e44ad;font-size:0.7rem;">Plan Pro · 3/5 médecins</span>
+          </div>
+
+          <!-- Membres actifs -->
+          <div class="mb-3">
+            <div class="text-muted small fw-semibold mb-2 text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Membres actifs</div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#f8f9fa;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#8e44ad;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0;">JD</div>
+              <div class="flex-fill">
+                <div class="fw-semibold small">Dr. Jean Dupont</div>
+                <div class="text-muted" style="font-size:0.75rem;">Médecine générale · Responsable</div>
+              </div>
+              <span class="badge" style="background:#8e44ad;font-size:0.6rem;">Owner</span>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#f8f9fa;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#27ae60;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0;">TM</div>
+              <div class="flex-fill">
+                <div class="fw-semibold small">Dr. Thomas Martin</div>
+                <div class="text-muted" style="font-size:0.75rem;">Cardiologie</div>
+              </div>
+              <span class="badge bg-success" style="font-size:0.6rem;">Actif</span>
+            </div>
+          </div>
+
+          <!-- Invitations envoyées -->
+          <div class="mb-3">
+            <div class="text-muted small fw-semibold mb-2 text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Invitations envoyées</div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#fffbf0;border:1px solid #fdebd0;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;flex-shrink:0;"><i class="fa fa-envelope"></i></div>
+              <div class="flex-fill">
+                <div class="small">collegue1@cabinet.fr</div>
+                <div class="text-muted" style="font-size:0.72rem;"><i class="fa fa-clock me-1"></i>Invitation envoyée · expire dans 6 jours</div>
+              </div>
+              <button class="btn btn-outline-warning btn-sm" style="font-size:0.7rem;padding:2px 8px;">Renvoyer</button>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2" style="background:#fffbf0;border:1px solid #fdebd0;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;flex-shrink:0;"><i class="fa fa-envelope"></i></div>
+              <div class="flex-fill">
+                <div class="small">collegue2@cabinet.fr</div>
+                <div class="text-muted" style="font-size:0.72rem;"><i class="fa fa-clock me-1"></i>Invitation envoyée · expire dans 6 jours</div>
+              </div>
+              <button class="btn btn-outline-warning btn-sm" style="font-size:0.7rem;padding:2px 8px;">Renvoyer</button>
+            </div>
+          </div>
+
+          <!-- Slot disponible -->
+          <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-3" style="border:2px dashed #d2b4de;cursor:pointer;" onclick="document.getElementById('inviteForm').classList.toggle('d-none')">
+            <div style="width:34px;height:34px;border-radius:50%;background:#f5eef8;display:flex;align-items:center;justify-content:center;color:#8e44ad;flex-shrink:0;"><i class="fa fa-plus"></i></div>
+            <div class="text-muted small">Inviter un médecin supplémentaire <span class="text-muted" style="font-size:0.72rem;">(2 slots restants)</span></div>
+          </div>
+
+          <!-- Formulaire d'invitation inline -->
+          <div id="inviteForm" class="d-none p-3 rounded-3 mb-2" style="background:#f5eef8;border:1px solid #d2b4de;">
+            <div class="small fw-semibold mb-2" style="color:#8e44ad;">Inviter un médecin</div>
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-5">
+                <input type="email" class="form-control form-control-sm" placeholder="email@cabinet.fr">
+              </div>
+              <div class="col-sm-4">
+                <select class="form-select form-select-sm">
+                  <option>Médecine générale</option>
+                  <option>Cardiologie</option>
+                  <option>Pédiatrie</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <button class="btn btn-sm text-white w-100 fw-semibold" style="background:#8e44ad;">
+                  <i class="fa fa-paper-plane me-1"></i>Envoyer
+                </button>
+              </div>
+            </div>
+            <div class="text-muted mt-2" style="font-size:0.72rem;"><i class="fa fa-info-circle me-1"></i>Le médecin recevra un e-mail avec un lien d'activation valable 7 jours.</div>
+          </div>
+
+          <a href="06-invitation.html" class="text-decoration-none small" style="color:#8e44ad;">
+            <i class="fa fa-eye me-1"></i>Prévisualiser l'e-mail d'invitation reçu par le médecin
+          </a>
+        </div>
+
+        <!-- Carte équipe institution — visible après déverrouillage en mode institution -->
+        <div class="card p-4 d-none" id="teamCardInstitution">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h6 class="fw-bold mb-0"><i class="fa fa-hospital me-2 text-success"></i>Équipe médicale — Clinique Saint-Michel</h6>
+            <span class="badge bg-success" style="font-size:0.7rem;">Plan Institution · Médecins illimités</span>
+          </div>
+
+          <!-- Stats équipe -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-4">
+              <div class="text-center p-3 rounded-3" style="background:#eafaf1;">
+                <div class="fw-bold fs-4" style="color:#117a65;">12</div>
+                <div class="small text-muted">Médecins actifs</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="text-center p-3 rounded-3" style="background:#fff8e1;">
+                <div class="fw-bold fs-4" style="color:#f39c12;">3</div>
+                <div class="small text-muted">Invitations en attente</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="text-center p-3 rounded-3" style="background:#f8f9fa;">
+                <div class="fw-bold fs-4 text-muted">3</div>
+                <div class="small text-muted">Secrétaires</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Membres actifs -->
+          <div class="mb-3">
+            <div class="text-muted small fw-semibold mb-2 text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Membres actifs (3 affichés sur 12)</div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#f8f9fa;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#117a65;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0;">SL</div>
+              <div class="flex-fill">
+                <div class="fw-semibold small">Sophie Laurent</div>
+                <div class="text-muted" style="font-size:0.75rem;">Responsable SI · Administrateur</div>
+              </div>
+              <span class="badge bg-success" style="font-size:0.6rem;">Admin</span>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#f8f9fa;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#27ae60;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0;">MB</div>
+              <div class="flex-fill">
+                <div class="fw-semibold small">Dr. Marie Bernard</div>
+                <div class="text-muted" style="font-size:0.75rem;">Cardiologie</div>
+              </div>
+              <span class="badge bg-success" style="font-size:0.6rem;">Actif</span>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#f8f9fa;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#27ae60;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.8rem;flex-shrink:0;">PD</div>
+              <div class="flex-fill">
+                <div class="fw-semibold small">Dr. Paul Dubois</div>
+                <div class="text-muted" style="font-size:0.75rem;">Pédiatrie</div>
+              </div>
+              <span class="badge bg-success" style="font-size:0.6rem;">Actif</span>
+            </div>
+            <a href="#" class="small text-decoration-none" style="color:#117a65;"><i class="fa fa-arrow-down me-1"></i>Voir les 9 autres médecins</a>
+          </div>
+
+          <!-- Invitations en attente -->
+          <div class="mb-3">
+            <div class="text-muted small fw-semibold mb-2 text-uppercase" style="font-size:0.7rem;letter-spacing:1px;">Invitations en attente</div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#fffbf0;border:1px solid #fdebd0;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;flex-shrink:0;"><i class="fa fa-envelope"></i></div>
+              <div class="flex-fill">
+                <div class="small">dr.durand@clinique-stmichel.fr</div>
+                <div class="text-muted" style="font-size:0.72rem;"><i class="fa fa-clock me-1"></i>expire dans 5 jours</div>
+              </div>
+              <button class="btn btn-outline-warning btn-sm" style="font-size:0.7rem;padding:2px 8px;">Renvoyer</button>
+            </div>
+            <div class="d-flex align-items-center gap-3 p-2 rounded-2 mb-2" style="background:#fffbf0;border:1px solid #fdebd0;">
+              <div style="width:34px;height:34px;border-radius:50%;background:#f39c12;display:flex;align-items:center;justify-content:center;color:white;font-size:0.85rem;flex-shrink:0;"><i class="fa fa-envelope"></i></div>
+              <div class="flex-fill">
+                <div class="small">dr.leroy@clinique-stmichel.fr</div>
+                <div class="text-muted" style="font-size:0.72rem;"><i class="fa fa-clock me-1"></i>expire dans 3 jours</div>
+              </div>
+              <button class="btn btn-outline-warning btn-sm" style="font-size:0.7rem;padding:2px 8px;">Renvoyer</button>
+            </div>
+          </div>
+
+          <!-- Invitation inline institution -->
+          <div class="p-3 rounded-3 mb-3" style="background:#eafaf1;border:1px solid #a9dfbf;">
+            <div class="small fw-semibold mb-2" style="color:#117a65;"><i class="fa fa-user-plus me-1"></i>Inviter un membre de l'équipe</div>
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-4">
+                <input type="email" class="form-control form-control-sm" placeholder="email@etablissement.fr">
+              </div>
+              <div class="col-sm-3">
+                <select class="form-select form-select-sm">
+                  <option>Médecin</option>
+                  <option>Secrétaire</option>
+                  <option>Infirmier(e)</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <select class="form-select form-select-sm">
+                  <option>Médecine générale</option>
+                  <option>Cardiologie</option>
+                  <option>Pédiatrie</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="col-sm-2">
+                <button class="btn btn-sm text-white w-100 fw-semibold" style="background:#117a65;">
+                  <i class="fa fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn btn-outline-success btn-sm" style="font-size:0.72rem;">
+                <i class="fa fa-file-csv me-1"></i>Import CSV (plusieurs médecins)
+              </button>
+              <div class="text-muted" style="font-size:0.72rem;line-height:1.4;padding-top:4px;">Lien d'activation valable 7 jours.</div>
+            </div>
+          </div>
+
+          <a href="06-invitation.html" class="text-decoration-none small" style="color:#117a65;">
+            <i class="fa fa-eye me-1"></i>Prévisualiser l'e-mail d'invitation reçu par le médecin
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Simulation prototype : état déverrouillé -->
+  <div id="unlockedDashboard" class="d-none">
+    <script>
+      // Ce contenu s'affichera quand simulateUnlock() est appelé
+    </script>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let currentContext = 'cabinet';
+    let isUnlocked = false;
+
+    function setContext(ctx) {
+      currentContext = ctx;
+
+      // Toggle buttons
+      document.getElementById('btnCtxIndividuel').classList.toggle('active', ctx === 'individuel');
+      document.getElementById('btnCtxCabinet').classList.toggle('active', ctx === 'cabinet');
+      document.getElementById('btnCtxInstitution').classList.toggle('active', ctx === 'institution');
+
+      // Éléments ctx-* dans l'overlay
+      document.querySelectorAll('.ctx-individuel').forEach(el => el.classList.toggle('d-none', ctx !== 'individuel'));
+      document.querySelectorAll('.ctx-cabinet').forEach(el => el.classList.toggle('d-none', ctx !== 'cabinet'));
+      document.querySelectorAll('.ctx-institution').forEach(el => el.classList.toggle('d-none', ctx !== 'institution'));
+
+      // Si déjà déverrouillé, basculer les cartes équipe
+      if (isUnlocked) {
+        document.getElementById('teamCard').classList.toggle('d-none', ctx !== 'cabinet');
+        document.getElementById('teamCardInstitution').classList.toggle('d-none', ctx !== 'institution');
+      }
+
+      // Sidebar : ajouter lien équipe selon contexte
+      updateSidebarTeamLink(ctx);
+    }
+
+    function updateSidebarTeamLink(ctx) {
+      const existing = document.getElementById('sidebarTeamLink');
+      if (existing) existing.remove();
+      if (!isUnlocked) return;
+      if (ctx === 'individuel') return; // Pas de lien équipe pour un médecin individuel
+
+      const link = document.createElement('a');
+      link.id = 'sidebarTeamLink';
+      link.href = '#';
+      link.className = 'nav-link-side unlocked';
+      link.style.cursor = 'pointer';
+      if (ctx === 'cabinet') {
+        link.innerHTML = '<i class="fa fa-users"></i>Mon cabinet';
+      } else {
+        link.innerHTML = '<i class="fa fa-hospital"></i>Équipe médicale';
+      }
+      // Insérer après "Tableau de bord"
+      const dashLink = document.querySelector('.nav-link-side.unlocked');
+      dashLink.insertAdjacentElement('afterend', link);
+    }
+
+    function simulateUnlock() {
+      isUnlocked = true;
+
+      // Masquer l'overlay
+      document.getElementById('lockedOverlay').style.display = 'none';
+
+      // Déverrouiller le contenu
+      const bg = document.querySelector('.bg-content');
+      bg.style.filter = 'none';
+      bg.style.pointerEvents = 'auto';
+
+      // Révéler la bonne carte équipe selon le contexte
+      document.getElementById('teamCard').classList.toggle('d-none', currentContext !== 'cabinet');
+      document.getElementById('teamCardInstitution').classList.toggle('d-none', currentContext !== 'institution');
+
+      // Déverrouiller la sidebar
+      document.querySelectorAll('.nav-link-side').forEach(l => {
+        l.classList.add('unlocked');
+        l.style.cursor = 'pointer';
+        const lock = l.querySelector('.lock-icon');
+        if (lock) lock.remove();
+      });
+
+      // Ajouter le lien équipe dans la sidebar
+      updateSidebarTeamLink(currentContext);
+
+      // Mettre à jour le statut utilisateur
+      document.querySelector('.sidebar-user div div:last-child').innerHTML =
+        '<i class="fa fa-check-circle text-success me-1"></i><span style="color:rgba(255,255,255,0.7);font-size:0.72rem;">Profil vérifié</span>';
+
+      // Stats
+      document.querySelector('.stat-block:nth-child(1) .fs-2').textContent = '0';
+      document.querySelector('.stat-block:nth-child(2) .fs-2').textContent = '0';
+      document.querySelector('.stat-block:nth-child(3) .fs-2').textContent = '0';
+      document.querySelector('.stat-block:nth-child(4) .fs-2').textContent = '0';
+    }
+
+    // Init par défaut
+    setContext('cabinet');
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Paiement</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .card { border: none; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .payment-method-btn { border: 2px solid #e9ecef; border-radius: 10px; padding: 14px 18px; cursor: pointer; transition: all 0.2s; background: white; display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 8px; }
+    .payment-method-btn:hover { border-color: #2980b9; background: #eaf4fb; }
+    .payment-method-btn.active { border-color: #2980b9; background: #eaf4fb; }
+    .payment-method-btn .icon { width: 36px; text-align: center; font-size: 1.2rem; }
+    .plan-summary { background: linear-gradient(135deg, #1a5276, #2980b9); color: white; border-radius: 14px; padding: 24px; }
+    .btn-pay { background: #27ae60; border-color: #27ae60; font-size: 1.1rem; padding: 14px; }
+    .btn-pay:hover { background: #219a52; border-color: #219a52; }
+    .form-control, .form-select { border-radius: 8px; }
+    .section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7f8c8d; margin-bottom: 12px; }
+    .trial-badge { background: #d5f5e3; color: #1e8449; padding: 10px 16px; border-radius: 8px; font-size: 0.88rem; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+    .progress-steps { display: flex; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: #dee2e6; z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step.done::after { background: #27ae60; }
+    .step-circle { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; position: relative; z-index: 1; }
+    .step.done .step-circle { background: #27ae60; color: white; }
+    .step.active .step-circle { background: #2980b9; color: white; }
+    .step.inactive .step-circle { background: #dee2e6; color: #aaa; }
+    .step-label { font-size: 0.72rem; color: #7f8c8d; margin-top: 4px; }
+    .step.done .step-label { color: #27ae60; }
+    .step.active .step-label { color: #2980b9; font-weight: 600; }
+    #cb-form, #sepa-form, #mobile-form { display: none; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Écran 4/8 &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span>N</span>azounki</a>
+      <span class="text-white-50 small">Dr. Jean Dupont</span>
+    </div>
+  </nav>
+
+  <div class="container py-4" style="max-width:900px;">
+    <div class="progress-steps mb-4" style="max-width:600px; margin:0 auto 2rem;">
+      <div class="step done"><div class="step-circle"><i class="fa fa-check" style="font-size:0.7rem;"></i></div><div class="step-label">Inscription</div></div>
+      <div class="step done"><div class="step-circle"><i class="fa fa-check" style="font-size:0.7rem;"></i></div><div class="step-label">Vérification</div></div>
+      <div class="step done"><div class="step-circle"><i class="fa fa-check" style="font-size:0.7rem;"></i></div><div class="step-label">Choix du plan</div></div>
+      <div class="step active"><div class="step-circle">4</div><div class="step-label">Paiement</div></div>
+      <div class="step inactive"><div class="step-circle">5</div><div class="step-label">Accès</div></div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Formulaire paiement -->
+      <div class="col-lg-7">
+        <div class="card p-4">
+          <div class="trial-badge mb-4">
+            <i class="fa fa-gift me-2"></i>
+            <strong>15 jours d'essai gratuit</strong> — Aucun prélèvement avant le <strong>21 avril 2026</strong>
+          </div>
+
+          <div class="section-title"><i class="fa fa-credit-card me-1"></i>Moyen de paiement</div>
+
+          <button class="payment-method-btn active" onclick="showPayment('cb', this)">
+            <span class="icon"><i class="fa fa-credit-card text-primary"></i></span>
+            <div>
+              <div class="fw-semibold">Carte bancaire</div>
+              <div class="text-muted small">Visa, Mastercard</div>
+            </div>
+            <span class="ms-auto me-1 px-2 py-1 rounded fw-bold" style="background:#1a1f71;color:white;font-size:0.7rem;letter-spacing:1px;">VISA</span>
+            <span class="px-1 py-1 rounded" style="font-size:1rem;line-height:1;">
+              <span style="color:#eb001b;">&#9679;</span><span style="color:#f79e1b;margin-left:-6px;">&#9679;</span>
+            </span>
+          </button>
+
+          <button class="payment-method-btn" onclick="showPayment('sepa', this)">
+            <span class="icon"><i class="fa fa-university text-info"></i></span>
+            <div>
+              <div class="fw-semibold">Prélèvement SEPA</div>
+              <div class="text-muted small">Virement bancaire automatique (Europe)</div>
+            </div>
+          </button>
+
+          <button class="payment-method-btn" onclick="showPayment('mobile', this)">
+            <span class="icon"><i class="fa fa-mobile-alt text-warning"></i></span>
+            <div>
+              <div class="fw-semibold">Mobile Money</div>
+              <div class="text-muted small">Orange Money · Wave · MTN Mobile Money</div>
+            </div>
+          </button>
+
+          <button class="payment-method-btn" onclick="showPayment('paypal', this)">
+            <span class="icon" style="color:#003087;"><i class="fab fa-paypal"></i></span>
+            <div>
+              <div class="fw-semibold">PayPal</div>
+              <div class="text-muted small">Paiement via votre compte PayPal</div>
+            </div>
+          </button>
+
+          <!-- Formulaire CB -->
+          <div id="cb-form" class="mt-3">
+            <div class="section-title">Informations de carte</div>
+            <div class="mb-3">
+              <label class="form-label">Titulaire de la carte</label>
+              <input type="text" class="form-control" value="Jean Dupont">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Numéro de carte</label>
+              <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label">Date d'expiration</label>
+                <input type="text" class="form-control" placeholder="MM/AA">
+              </div>
+              <div class="col-6">
+                <label class="form-label">CVV</label>
+                <input type="text" class="form-control" placeholder="123">
+              </div>
+            </div>
+            <div class="form-text mt-2">
+              <i class="fa fa-lock text-success me-1"></i>Vos données de carte sont chiffrées et traitées par notre prestataire de paiement. Nazounki ne stocke aucune donnée bancaire.
+            </div>
+          </div>
+
+          <!-- Formulaire SEPA -->
+          <div id="sepa-form" class="mt-3">
+            <div class="section-title">Coordonnées bancaires</div>
+            <div class="mb-3">
+              <label class="form-label">Titulaire du compte</label>
+              <input type="text" class="form-control" value="Jean Dupont">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">IBAN</label>
+              <input type="text" class="form-control" placeholder="FR76 XXXX XXXX XXXX XXXX XXXX XXX">
+            </div>
+            <div class="alert alert-light border small">
+              En fournissant votre IBAN, vous autorisez Nazounki à initier des prélèvements sur votre compte.
+            </div>
+          </div>
+
+          <!-- Formulaire Mobile Money -->
+          <div id="mobile-form" class="mt-3">
+            <div class="section-title">Mobile Money</div>
+            <div class="mb-3">
+              <label class="form-label">Opérateur</label>
+              <select class="form-select">
+                <option>Orange Money</option>
+                <option>Wave</option>
+                <option>MTN Mobile Money</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Numéro de téléphone</label>
+              <input type="text" class="form-control" placeholder="+221 XX XXX XX XX">
+            </div>
+            <div class="alert alert-info small">
+              <i class="fa fa-info-circle me-1"></i>Vous recevrez une notification sur votre téléphone pour confirmer le paiement.
+            </div>
+          </div>
+
+          <!-- Bouton payer -->
+          <div class="d-grid mt-4">
+            <a href="05-dashboard-medecin.html" class="btn btn-success btn-pay text-white fw-bold">
+              <i class="fa fa-shield-alt me-2"></i>Démarrer mon essai gratuit de 15 jours
+            </a>
+          </div>
+          <p class="text-center text-muted small mt-2">Aucun prélèvement avant le 21 avril 2026. Annulable à tout moment.</p>
+        </div>
+      </div>
+
+      <!-- Récapitulatif -->
+      <div class="col-lg-5">
+        <div class="plan-summary mb-3">
+          <div class="small opacity-75 fw-semibold mb-1 text-uppercase">Plan sélectionné</div>
+          <h4 class="fw-bold mb-0">Pro</h4>
+          <div class="opacity-75 small mb-3">Jusqu'à 5 médecins</div>
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span>Abonnement mensuel</span>
+            <span class="fw-bold">50,00 €</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-success">Essai gratuit (15 jours)</span>
+            <span class="text-success fw-bold">- 50,00 €</span>
+          </div>
+          <hr style="border-color:rgba(255,255,255,0.2);">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Dû aujourd'hui</span>
+            <span class="fw-bold fs-5">0,00 €</span>
+          </div>
+          <div class="mt-3 opacity-75 small">
+            À partir du 21 avril 2026 : 50,00 €/mois
+          </div>
+        </div>
+
+        <div class="card p-3">
+          <div class="section-title">Ce qui est inclus</div>
+          <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem;">
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>Jusqu'à 5 médecins</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>Dossier médical complet</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>Prise de rendez-vous</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>RCP / Concertation</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>Formulaires dynamiques</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>SNOMED-CT</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>Messagerie temps réel</li>
+            <li class="py-1"><i class="fa fa-check text-success me-2"></i>Export PDF / Excel</li>
+          </ul>
+        </div>
+
+        <div class="text-center mt-3 text-muted small">
+          <i class="fa fa-lock me-1"></i>Paiement sécurisé ·
+          <i class="fa fa-undo me-1 ms-2"></i>Annulable à tout moment
+        </div>
+
+        <a href="03-plans.html" class="d-block text-center mt-2 text-decoration-none text-muted small">
+          <i class="fa fa-arrow-left me-1"></i>Changer de plan
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function showPayment(type, btn) {
+      document.querySelectorAll('.payment-method-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#cb-form, #sepa-form, #mobile-form').forEach(f => f.style.display = 'none');
+      if (type === 'cb') document.getElementById('cb-form').style.display = 'block';
+      if (type === 'sepa') document.getElementById('sepa-form').style.display = 'block';
+      if (type === 'mobile') document.getElementById('mobile-form').style.display = 'block';
+    }
+    // Show CB by default
+    document.getElementById('cb-form').style.display = 'block';
+  </script>
+</body>
+</html>

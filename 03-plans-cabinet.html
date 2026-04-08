@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Plan Pro (Cabinet)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .card { border: none; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+    .plan-card { border: 2px solid #8e44ad; border-radius: 20px; background: white; overflow: hidden; }
+    .plan-header { background: linear-gradient(135deg, #8e44ad, #9b59b6); color: white; padding: 36px 40px; }
+    .price-main { font-size: 3rem; font-weight: 800; line-height: 1; }
+    .feature-list { list-style: none; padding: 0; margin: 0; }
+    .feature-list li { padding: 8px 0; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 10px; border-bottom: 1px solid #f5f5f5; }
+    .feature-list li:last-child { border-bottom: none; }
+    .icon-ok { color: #27ae60; flex-shrink: 0; margin-top: 2px; }
+    .btn-cabinet { background: #8e44ad; border-color: #8e44ad; font-size: 1.1rem; padding: 14px; }
+    .btn-cabinet:hover { background: #7d3c98; border-color: #7d3c98; }
+    .progress-steps { display: flex; margin-bottom: 2rem; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: #dee2e6; z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step.done::after { background: #27ae60; }
+    .step-circle { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; position: relative; z-index: 1; }
+    .step.done .step-circle { background: #27ae60; color: white; }
+    .step.active .step-circle { background: #8e44ad; color: white; }
+    .step.inactive .step-circle { background: #dee2e6; color: #aaa; }
+    .step-label { font-size: 0.72rem; color: #7f8c8d; margin-top: 4px; }
+    .step.done .step-label { color: #27ae60; }
+    .step.active .step-label { color: #8e44ad; font-weight: 600; }
+    .member-badge { background: #f5eef8; color: #8e44ad; border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Plan cabinet &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span>N</span>azounki</a>
+      <span class="text-white-50 small">Cabinet médical des Lilas</span>
+    </div>
+  </nav>
+
+  <div class="container py-4" style="max-width: 860px;">
+
+    <div class="progress-steps mb-2" style="max-width:500px; margin:0 auto;">
+      <div class="step done"><div class="step-circle"><i class="fa fa-check" style="font-size:0.7rem;"></i></div><div class="step-label">Inscription</div></div>
+      <div class="step active"><div class="step-circle">2</div><div class="step-label">Plan Pro</div></div>
+      <div class="step inactive"><div class="step-circle">3</div><div class="step-label">Paiement</div></div>
+      <div class="step inactive"><div class="step-circle">4</div><div class="step-label">Accès</div></div>
+    </div>
+
+    <div class="text-center mb-4 mt-3">
+      <span class="badge rounded-pill px-3 mb-2 text-white" style="background:#8e44ad;">Cabinet de groupe</span>
+      <h2 class="fw-bold" style="color:#1a5276;">Votre plan d'abonnement</h2>
+      <p class="text-muted">Un seul plan pour votre cabinet — jusqu'à 5 médecins.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Plan Pro -->
+      <div class="col-lg-7">
+        <div class="plan-card">
+          <div class="plan-header">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <div class="small fw-semibold opacity-75 text-uppercase mb-1">Plan Pro</div>
+                <h3 class="fw-bold mb-0">Accès complet pour votre cabinet</h3>
+              </div>
+              <i class="fa fa-users fa-2x opacity-75"></i>
+            </div>
+            <div class="d-flex align-items-end gap-2 mb-1">
+              <div class="price-main">50 €</div>
+              <div class="pb-1 opacity-75">/mois</div>
+            </div>
+            <div class="opacity-75 small">Pour l'ensemble du cabinet — jusqu'à 5 médecins inclus</div>
+          </div>
+
+          <div class="p-4">
+            <ul class="feature-list mb-4">
+              <li><i class="fa fa-check icon-ok"></i><span><strong>Jusqu'à 5 médecins</strong> inclus dans l'abonnement</span></li>
+              <li><i class="fa fa-check icon-ok"></i>Dossier médical complet (DME)</li>
+              <li><i class="fa fa-check icon-ok"></i>Prise de rendez-vous</li>
+              <li><i class="fa fa-check icon-ok"></i>Messagerie temps réel</li>
+              <li><i class="fa fa-check icon-ok"></i>RCP / Concertation pluridisciplinaire</li>
+              <li><i class="fa fa-check icon-ok"></i>Formulaires dynamiques</li>
+              <li><i class="fa fa-check icon-ok"></i>Codification SNOMED-CT</li>
+              <li><i class="fa fa-check icon-ok"></i>Réseau partenaires (hôpitaux, pharmacies, assurances)</li>
+              <li><i class="fa fa-check icon-ok"></i>Logistique & soins à l'étranger</li>
+              <li><i class="fa fa-check icon-ok"></i>Tableau de bord analytics</li>
+              <li><i class="fa fa-check icon-ok"></i>Export PDF / Excel</li>
+            </ul>
+
+            <div class="alert alert-success py-2 small mb-3">
+              <i class="fa fa-gift me-2"></i><strong>15 jours d'essai gratuit</strong> — aucun prélèvement pendant la période d'essai.
+            </div>
+
+            <a href="04-paiement.html" class="btn btn-cabinet btn-lg text-white w-100 fw-bold">
+              Continuer vers le paiement <i class="fa fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Récapitulatif cabinet -->
+      <div class="col-lg-5">
+        <div class="card p-4 mb-3">
+          <h6 class="fw-bold mb-3"><i class="fa fa-users me-2" style="color:#8e44ad;"></i>Votre cabinet</h6>
+          <div class="member-badge mb-2 d-flex align-items-center gap-2">
+            <i class="fa fa-user-md"></i>
+            <div>
+              <div class="fw-semibold">Dr. Jean Dupont</div>
+              <div class="text-muted small">Responsable du compte · Médecine générale</div>
+            </div>
+            <span class="badge ms-auto" style="background:#8e44ad;font-size:0.65rem;">Owner</span>
+          </div>
+          <div class="member-badge mb-2 d-flex align-items-center gap-2">
+            <i class="fa fa-user-md"></i>
+            <div>
+              <div class="fw-semibold text-muted">Invitation en attente</div>
+              <div class="text-muted small">collegue@cabinet.fr</div>
+            </div>
+            <span class="badge bg-warning text-dark ms-auto" style="font-size:0.65rem;">Invité</span>
+          </div>
+          <div class="text-muted small mt-2">
+            <i class="fa fa-info-circle me-1"></i>Vous pourrez inviter jusqu'à 3 médecins supplémentaires depuis votre dashboard.
+          </div>
+        </div>
+
+        <div class="card p-4 mb-3">
+          <h6 class="fw-bold mb-3">Récapitulatif</h6>
+          <div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted">Plan Pro</span>
+            <span class="fw-semibold">50,00 €/mois</span>
+          </div>
+          <div class="d-flex justify-content-between py-2 border-bottom">
+            <span class="small text-muted">Médecins inclus</span>
+            <span class="fw-semibold">5 max</span>
+          </div>
+          <div class="d-flex justify-content-between py-2">
+            <span class="fw-bold">Dû aujourd'hui</span>
+            <span class="fw-bold text-success fs-5">0,00 €</span>
+          </div>
+          <div class="text-muted small mt-1">Essai gratuit 15 jours · puis 50 €/mois</div>
+        </div>
+
+        <div class="card p-3">
+          <h6 class="fw-bold mb-2 small">Moyens de paiement</h6>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge bg-light text-dark border small">Carte bancaire</span>
+            <span class="badge bg-light text-dark border small">SEPA</span>
+            <span class="badge bg-light text-dark border small">PayPal</span>
+            <span class="badge bg-light text-dark border small">Orange Money</span>
+            <span class="badge bg-light text-dark border small">Wave</span>
+            <span class="badge bg-light text-dark border small">MTN</span>
+          </div>
+        </div>
+
+        <p class="text-center mt-3 small text-muted">
+          <a href="01-inscription-cabinet.html" class="text-decoration-none"><i class="fa fa-arrow-left me-1"></i>Modifier l'inscription</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

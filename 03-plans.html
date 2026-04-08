@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nazounki — Choisir un plan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; }
+    .navbar { background: #1a5276 !important; }
+    .navbar-brand span { color: #3498db; }
+    .plan-card { border: 2px solid #e9ecef; border-radius: 16px; padding: 28px; cursor: pointer; transition: all 0.2s; background: white; position: relative; height: 100%; }
+    .plan-card:hover { border-color: #2980b9; box-shadow: 0 6px 24px rgba(41,128,185,0.15); transform: translateY(-3px); }
+    .plan-card.popular { border-color: #2980b9; box-shadow: 0 4px 20px rgba(41,128,185,0.2); }
+    .plan-card.selected { border-color: #27ae60; box-shadow: 0 4px 20px rgba(39,174,96,0.2); }
+    .badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #2980b9; color: white; padding: 3px 16px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .price-main { font-size: 2.4rem; font-weight: 800; color: #1a5276; line-height: 1; }
+    .price-period { font-size: 0.85rem; color: #7f8c8d; }
+    .feature-list { list-style: none; padding: 0; margin: 0; }
+    .feature-list li { padding: 6px 0; font-size: 0.88rem; display: flex; align-items: flex-start; gap: 8px; }
+    .feature-list li .icon-ok { color: #27ae60; flex-shrink: 0; }
+    .feature-list li .icon-no { color: #bdc3c7; flex-shrink: 0; }
+    .feature-list li .icon-tbd { color: #f39c12; flex-shrink: 0; }
+    .btn-select { width: 100%; padding: 12px; border-radius: 10px; font-weight: 600; margin-top: 20px; }
+    .divider { border-top: 1px solid #f0f0f0; margin: 16px 0; }
+    .limit-badge { font-size: 0.7rem; background: #eaf4fb; color: #2980b9; padding: 2px 8px; border-radius: 10px; }
+    .proto-bar { background: #fff3cd; border-bottom: 2px solid #ffc107; padding: 6px 0; font-size: 0.82rem; text-align: center; }
+    .progress-steps { display: flex; margin-bottom: 2rem; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: #dee2e6; z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step.done::after { background: #27ae60; }
+    .step-circle { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; position: relative; z-index: 1; }
+    .step.done .step-circle { background: #27ae60; color: white; }
+    .step.active .step-circle { background: #2980b9; color: white; }
+    .step.inactive .step-circle { background: #dee2e6; color: #aaa; }
+    .step-label { font-size: 0.72rem; color: #7f8c8d; margin-top: 4px; }
+    .step.done .step-label { color: #27ae60; }
+    .step.active .step-label { color: #2980b9; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <i class="fa fa-eye me-1"></i> Prototype — Plans médecin individuel &nbsp;·&nbsp;
+    <a href="index.html" class="text-decoration-none">← Plan du prototype</a>
+  </div>
+  <nav class="navbar navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html"><span>N</span>azounki</a>
+      <span class="text-white-50 small">Dr. Jean Dupont</span>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="progress-steps mb-2" style="max-width:500px; margin:0 auto;">
+      <div class="step done">
+        <div class="step-circle"><i class="fa fa-check" style="font-size:0.7rem;"></i></div>
+        <div class="step-label">Inscription</div>
+      </div>
+      <div class="step active">
+        <div class="step-circle">2</div>
+        <div class="step-label">Choix du plan</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">3</div>
+        <div class="step-label">Paiement</div>
+      </div>
+      <div class="step inactive">
+        <div class="step-circle">4</div>
+        <div class="step-label">Accès</div>
+      </div>
+    </div>
+
+    <div class="text-center mb-4 mt-3">
+      <span class="badge bg-primary rounded-pill px-3 mb-2">Médecin individuel</span>
+      <h2 class="fw-bold" style="color:#1a5276;">Choisissez votre plan</h2>
+      <p class="text-muted">Commencez gratuitement. Passez au niveau supérieur quand vous êtes prêt.</p>
+      <div class="d-inline-flex align-items-center gap-2 bg-white rounded-pill px-4 py-2 shadow-sm">
+        <span class="text-muted">Mensuel</span>
+        <div class="form-check form-switch mb-0 mx-2">
+          <input class="form-check-input" type="checkbox" id="annualSwitch" onchange="toggleAnnual(this)">
+        </div>
+        <span>Annuel <span class="badge bg-success" style="font-size:0.65rem;">2 mois offerts</span></span>
+      </div>
+    </div>
+
+    <!-- 2 plans individuel uniquement : Gratuit + Solo -->
+    <div class="row g-3 justify-content-center" style="max-width:620px; margin:0 auto;">
+
+      <!-- Plan Gratuit -->
+      <div class="col-md-6">
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="text-muted small fw-semibold mb-2 text-uppercase">Gratuit</div>
+          <div class="price-main">0 €</div>
+          <div class="price-period mb-3">pour toujours</div>
+          <div class="divider"></div>
+          <ul class="feature-list">
+            <li><i class="fa fa-check icon-ok"></i>Profil médecin</li>
+            <li><i class="fa fa-check icon-ok"></i>Connexion & authentification</li>
+            <li><i class="fa fa-question icon-tbd"></i><span>Prise de rendez-vous <span class="limit-badge">À définir</span></span></li>
+            <li><i class="fa fa-question icon-tbd"></i><span>Dossier médical <span class="limit-badge">À définir</span></span></li>
+            <li><i class="fa fa-question icon-tbd"></i><span>Messagerie <span class="limit-badge">À définir</span></span></li>
+            <li><i class="fa fa-times icon-no"></i><span class="text-muted">RCP / Concertation</span></li>
+            <li><i class="fa fa-times icon-no"></i><span class="text-muted">Formulaires dynamiques</span></li>
+          </ul>
+          <div class="divider"></div>
+          <div class="small text-muted"><i class="fa fa-users me-1"></i>1 médecin</div>
+          <div class="small text-muted"><i class="fa fa-user-injured me-1"></i>Patients limités</div>
+          <a href="05-dashboard-medecin.html" class="btn btn-outline-secondary btn-select">
+            Commencer gratuitement
+          </a>
+        </div>
+      </div>
+
+      <!-- Plan Solo -->
+      <div class="col-md-6">
+        <div class="plan-card popular" onclick="selectPlan(this)">
+          <div class="badge-popular"><i class="fa fa-star me-1"></i>Recommandé</div>
+          <div class="text-primary small fw-semibold mb-2 text-uppercase">Solo</div>
+          <div class="price-main text-primary" id="solo-price">15 €</div>
+          <div class="price-period mb-3 period-label">/mois</div>
+          <div class="divider"></div>
+          <ul class="feature-list">
+            <li><i class="fa fa-check icon-ok"></i>Tout le plan Gratuit</li>
+            <li><i class="fa fa-check icon-ok"></i>Prise de rendez-vous</li>
+            <li><i class="fa fa-check icon-ok"></i>Dossier médical complet</li>
+            <li><i class="fa fa-check icon-ok"></i>Messagerie</li>
+            <li><i class="fa fa-check icon-ok"></i>Tableau de bord analytics</li>
+            <li><i class="fa fa-check icon-ok"></i>Réseau partenaires</li>
+            <li><i class="fa fa-check icon-ok"></i>Export PDF / Excel</li>
+          </ul>
+          <div class="divider"></div>
+          <div class="small text-muted"><i class="fa fa-users me-1"></i>1 médecin</div>
+          <div class="small text-muted"><i class="fa fa-user-injured me-1"></i>Patients limités</div>
+          <a href="04-paiement.html" class="btn btn-primary btn-select">
+            Choisir Solo
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4 text-muted small">
+      <i class="fa fa-gift me-1 text-success"></i>15 jours d'essai gratuit sur le plan Solo ·
+      <i class="fa fa-credit-card me-1 ms-2"></i>CB, SEPA, Orange Money, Wave, MTN, PayPal
+    </div>
+
+    <p class="text-center mt-3 small text-muted">
+      Vous avez un cabinet à plusieurs médecins ?
+      <a href="01-inscription-cabinet.html" class="text-decoration-none">Voir le plan Cabinet Pro <i class="fa fa-arrow-right ms-1"></i></a>
+      &nbsp;·&nbsp;
+      Vous représentez un établissement ?
+      <a href="09-inscription-institution.html" class="text-decoration-none">Voir le plan Institution <i class="fa fa-arrow-right ms-1"></i></a>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function selectPlan(el) {
+      document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function toggleAnnual(el) {
+      const annual = el.checked;
+      document.getElementById('solo-price').textContent = annual ? '150 €' : '15 €';
+      document.getElementById('pro-price').textContent = annual ? '500 €' : '50 €';
+      document.querySelectorAll('.period-label').forEach(e => {
+        if (e.textContent.includes('médecins')) {
+          e.textContent = annual ? '/an · jusqu\'à 5 médecins' : '/mois · jusqu\'à 5 médecins';
+        } else {
+          e.textContent = annual ? '/an' : '/mois';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
