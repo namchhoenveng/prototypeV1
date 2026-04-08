@@ -78,12 +78,6 @@
   <div class="container py-5" style="max-width:860px;">
 
     <!-- Tips -->
-    <div class="tip-box mb-4">
-      <i class="fa fa-lightbulb me-2"></i>
-      <strong>Avant de commencer :</strong> Ouvrez <code>index.html</code> pour la carte complète des écrans, ou <code>00-choix-profil.html</code> pour démarrer le parcours depuis le début.
-      Les données affichées (noms, emails, montants) sont <strong>fictives</strong> et uniquement illustratives. Aucune donnée n'est enregistrée.
-    </div>
-
     <!-- ────────────── ENTRY POINT ────────────── -->
     <div class="flow-header"><i class="fa fa-door-open me-1"></i>Point de départ</div>
 
@@ -135,10 +129,17 @@
       </div>
       <div class="card-body-inner">
         <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Tuiles "Médecin / Pharmacien / Infirmier(e)"</strong>
+            <span>Sélectionner un profil met à jour dynamiquement : le titre de la page, le label et les options de spécialité, le label et le placeholder du numéro d'ordre professionnel</span>
+          </div>
+        </div>
+        <div class="action-row">
           <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-keyboard"></i></div>
           <div class="action-label">
             <strong>Champs du formulaire</strong>
-            <span>Pré-remplis avec des données fictives — vous pouvez les modifier librement</span>
+            <span>Pré-remplis avec des données fictives — modifiables librement</span>
           </div>
         </div>
         <div class="action-row">
@@ -354,13 +355,27 @@
           <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
           <div class="action-label">
             <strong>Tuiles "Type d'établissement"</strong>
-            <span>4 tuiles cliquables : Hôpital/Clinique · Centre de santé · Ambulance · Industrie Pharmacie — la tuile sélectionnée se met en surbrillance</span>
+            <span>4 tuiles cliquables : Hôpital/Clinique · Centre de santé · Ambulance · Industrie Pharmacie — chaque sélection met à jour dynamiquement : titre, nom de l'établissement (label + valeur pré-remplie), numéro officiel (FINESS / agrément…), composition de l'équipe, section invitations, document requis et fonctions de l'administrateur</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-warning"><i class="fa fa-toggle-on"></i></div>
+          <div class="action-label">
+            <strong>Champ "Nombre de membres" (composition de l'équipe)</strong>
+            <span>Modifiable — recalcule le prix en temps réel : 500 € (base) + n × 10 €/personne</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
+          <div class="action-label">
+            <strong>Zone d'upload "Document officiel"</strong>
+            <span>Cliquable — simule le sélecteur de fichier (aucun fichier réellement envoyé)</span>
           </div>
         </div>
         <div class="action-row">
           <div class="action-icon" style="color:#7f8c8d;"><i class="fa fa-keyboard"></i></div>
           <div class="action-label">
-            <strong>Champs du formulaire</strong>
+            <strong>Autres champs du formulaire</strong>
             <span>Pré-remplis — modifiables librement</span>
           </div>
         </div>
@@ -368,7 +383,7 @@
           <div class="action-icon text-success"><i class="fa fa-hand-pointer"></i></div>
           <div class="action-label">
             <strong>Bouton de soumission</strong>
-            <span>→ mène à l'invitation des médecins (écran 6, contexte Institution)</span>
+            <span>→ mène à l'invitation des membres (écran 5, contexte Institution)</span>
           </div>
         </div>
       </div>
